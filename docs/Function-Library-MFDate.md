@@ -12,7 +12,7 @@ Call a function by library and function name, as any [function library](Function
 
 | Function | Result | Meaning |
 |---|---|---|
-| `MFDate.TODAY()` / `MFDate.TODAY('<zone>')` | DATE | Today's date in the zone, an IANA zone name such as `America/New_York`. With no argument, in the server's system time zone. It changes at that zone's midnight, and rows that use it recompute then. In a test or demonstration deployment the clock can be moved forward to show this; see [Moving the Clock](Operations-Moving-the-Clock.md). |
+| `MFDate.TODAY()` / `MFDate.TODAY('<zone>')` | DATE | Today's date in the zone, an IANA zone name such as `America/New_York`. With no argument, in the server's system time zone. It changes at that zone's midnight, and rows that use it recompute then. |
 | `MFDate.ADD_DAYS(date, days)` | DATE | The date that many days later; earlier for a negative count. |
 | `MFDate.DAYS_BETWEEN(start, end)` | DECIMAL, a whole number | The days from `start` to `end`; negative when `end` is earlier. |
 | `MFDate.IS_BUSINESS_DAY(date, calendar, 'Calendars.<set>')` | BOOLEAN | Whether the date is a business day in the calendar. |
@@ -71,6 +71,5 @@ A bond whose `SETTLE_CAL` is `SIFMA_US+TARGET2` settles on a day that is a busin
 ## Where to go next
 
 - [Business Calendars](Configuration-Calendar.md) - the calendars, sets and tables the functions read.
-- [Moving the Clock](Operations-Moving-the-Clock.md) - move a test deployment's clock forward to see `TODAY` roll over.
 - [Function Libraries](Function-Libraries.md) - calling functions and listing a library's functions.
 - [JDBC Application Development](Develop-JDBC.md) - the SQL you can use with them.

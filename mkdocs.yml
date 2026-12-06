@@ -97,7 +97,6 @@ nav:
       - "Monitoring & Diagnostics": Operations-Monitoring.md
       - "Logging": Operations-Logging.md
       - "Dashboard": Dashboard.md
-      - "Moving the Clock (Test and Demo)": Operations-Moving-the-Clock.md
       - "Troubleshooting & FAQ": Operations-Troubleshooting.md
       - "AI-Assisted Troubleshooting": AI-Troubleshooting.md
       - "API Token Administration": API-Token-Administration.md

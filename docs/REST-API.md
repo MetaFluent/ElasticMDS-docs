@@ -216,7 +216,7 @@ The common one is **raising a component's log level** to investigate it - a `PAT
 curl -X PATCH "http://mf-api-gateway:9090/api/log/v1/<component>/level?level=FINE"
 ```
 
-Set it back (usually `INFO` or `CONFIG`) once you have what you need. Retrieving log *records* is a separate, read-only API - see [Operations: Logging](Operations-Logging.md). A test or demonstration deployment can also move its clock forward - see [Operations: Moving the Clock](Operations-Moving-the-Clock.md).
+Set it back (usually `INFO` or `CONFIG`) once you have what you need. Retrieving log *records* is a separate, read-only API - see [Operations: Logging](Operations-Logging.md).
 
 ---
 
