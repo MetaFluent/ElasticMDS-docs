@@ -6,6 +6,25 @@ A statement can compute values the source never sent: a mid-price, a conflation 
 
 ---
 
+## The libraries
+
+| Library | What it is for |
+|---|---|
+| [Math Functions (MFMath)](Function-Library-MFMath.md) | Averages, largest and smallest of several values, weighted moving averages, and random values. |
+| [Timer and Update Functions (MFUtil)](Function-Library-MFUtil.md) | Timers, update tests and conflation conditions. |
+| [Finance Functions (MFFin)](Function-Library-MFFin.md) | Mid-price and spread, bars, moving averages and bands, day-count fractions and coupon dates. |
+| [Business Day Functions (MFDate)](Function-Library-MFDate.md) | Dates, and business days over a calendar. |
+| [Geographic Functions (MFGeo)](Function-Library-MFGeo.md) | Distances, radius and box tests, cells, regions and nearest points. |
+| [Curve Interpolation Functions (MFInterpolation)](Function-Library-MFInterpolation.md) | A curve filled in between its points, one row per whole X. |
+
+---
+
+## Operators and built-in columns
+
+A statement's operators need no library name. Comparisons (`=`, `<>`, `<`, `<=`, `>`, `>=`), `AND`, `OR`, `NOT`, `LIKE`, `IS NULL` and arithmetic are written as ordinary SQL, and they work over the results of library functions: `MFMath.AVG(BID, ASK) * 2 AS DOUBLE_MID`, or `MFFin.SMA(TRDPRC_1, 3) + 2 * MFFin.STDDEV(TRDPRC_1, 3) AS UPPER_BAND`. `NOT` applies to a function that returns a BOOLEAN, as in `NOT MFUtil.UPDATED(...)`. The columns `_KEY`, `_STATE` and `_STATE_TEXT` give a row's key and its state. [The SQL you can use](Develop-JDBC.md#the-sql-you-can-use) lists every operator and clause, and [Each row's state](Develop-JDBC.md#each-rows-state) describes the state columns.
+
+---
+
 ## Calling a function
 
 A function is called by its library's name and its own name, with its arguments in parentheses:
@@ -16,35 +35,11 @@ SELECT RIC, BID, ASK, MFMath.AVG(BID, ASK) AS MID FROM Quotes.RDF
 
 A function can appear in the select list, where its value becomes a column of the result, and in the `WHERE` clause, where it decides which rows or updates are delivered. `MFUtil.UPDATED(MFUtil.TIMER(250, 'MILLISECONDS'))` in a `WHERE` clause delivers at most one update per 250 ms, as [JMS Application Development](Develop-JMS.md) shows.
 
-A deployment publishes each of its libraries as a table of type `FUNCTION_TABLE` in the `_Functions_` schema. Tools that browse tables list them with the other tables, as [Browsing the tables](Develop-JDBC.md#browsing-the-tables) describes for JDBC.
-
----
-
-## Listing a library's functions
-
-The functions a library offers are listed by the gateway's [REST API](REST-API.md), in the `functions` collection of the `library-adapter` API. Each function has:
-
-| Field | Meaning |
-|-------|---------|
-| `name` | The function's name, as a statement calls it. |
-| `returnType` | The type of the value it returns, such as `DECIMAL` or `BOOLEAN`. |
-| `description` | What it computes. |
-| `generatingRows` | `true` when it generates rows from its input's whole result, instead of computing a value per row. |
-| `readingRowState` | `true` when it reads the state of the row it is part of. |
-
-Select the library by its name. Every container that hosts the library returns the same list, so the response has one list per container. This lists the name and description of each `MFMath` function:
-
-```
-curl -s "http://mf-api-gateway:9090/api/library-adapter/v1/library=MFMath/functions/*/name,description"
-```
-
-The `*` selects every function in the collection, and the fields after it are the ones returned. Put a function's name in its place to read that function, such as `.../library=MFMath/functions/AVG`, or a test on a field to filter the collection, such as `.../functions/returnType=DECIMAL/name` for the names of the functions that return a `DECIMAL`.
+Each library appears as a table of type `FUNCTION_TABLE` in the `_Functions_` schema, so tools that browse tables list the libraries with the other tables, as [Browsing the tables](Develop-JDBC.md#browsing-the-tables) describes for JDBC.
 
 ---
 
 ## Where to go next
 
-- [Business Day Functions (MFDate)](Function-Library-MFDate.md) - dates, and business days over a calendar.
-- [REST API](REST-API.md) - addressing instances, collections and fields through the gateway.
-- [JDBC Application Development](Develop-JDBC.md) - the SQL you can use, and derived content with views.
-- [JMS Application Development](Develop-JMS.md) - selectors and conflation.
+- The page of each library above, with its functions, arguments and results.
+- [SDKs](SDKs.md) - the client libraries that send statements.

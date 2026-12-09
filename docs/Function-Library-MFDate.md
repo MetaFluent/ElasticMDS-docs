@@ -1,6 +1,6 @@
 # Business Day Functions (MFDate)
 
-The `MFDate` library works with dates: today's date in a time zone, a date some days later, the days between two dates, and the same over business days read from a calendar. Business days come from the calendars the [calendar adapter](Configuration-Calendar.md) publishes, so a settlement date can follow a market's holidays and change when a holiday is added.
+The `MFDate` library works with dates: today's date in a time zone, a date some days later, the days between two dates, and the same over business days read from a calendar. Business days come from [business calendars](Configuration-Calendar.md), so a settlement date can follow a market's holidays and change when a holiday is added.
 
 **Audience:** Developer.
 
@@ -26,7 +26,7 @@ Call a function by library and function name, as any [function library](Function
 
 ## Calendars
 
-The last argument of the business day functions names the calendar set as a text constant, `'Calendars.<set>'`. For the set `Site` it is `'Calendars.Site'`. The calendar adapter publishes the set; see [Business Calendars](Configuration-Calendar.md).
+The last argument of the business day functions names the calendar set as a text constant, `'Calendars.<set>'`. For the set `Site` it is `'Calendars.Site'`. [Business Calendars](Configuration-Calendar.md) describes the sets and the calendars in them.
 
 The calendar argument is any expression: a constant such as `'SIFMA_US'`, or a column such as `b.SETTLE_CAL`. One statement can use different calendars, per row or per column.
 
@@ -36,7 +36,7 @@ To use several calendars at once, join them with `+`: `'SIFMA_US+TARGET2'`. Spac
 
 ## Following the calendar
 
-The functions follow the calendar. When a holiday is added to or removed from a calendar's files, the rows that use the calendar recompute in an open statement. No restart or new query is needed. A calendar that is added to a set after a statement started is used by statements started from then on.
+The functions follow the calendar. When a holiday is added to or removed from a calendar, the rows that use the calendar recompute in an open statement. No new query is needed. A calendar that is added to a set after a statement started is used by statements started from then on.
 
 ---
 
@@ -55,7 +55,7 @@ A date or a count that is NULL has no value. `IS_BUSINESS_DAY` gives false in ea
 
 ## Example
 
-This example works as written against the sample set once the calendar adapter is enabled. Each bond settles on a business day in its own calendar, counted from today's date in New York.
+Each bond settles on a business day in its own calendar, counted from today's date in New York.
 
 ```sql
 SELECT ISIN,
@@ -68,8 +68,19 @@ A bond whose `SETTLE_CAL` is `SIFMA_US+TARGET2` settles on a day that is a busin
 
 ---
 
+## What this library needs in a deployment
+
+A function needs what it reads. The date functions need nothing further; the business day functions need a calendar.
+
+| To use | The deployment needs |
+|---|---|
+| Any function of the library | The MFDate [function library](Function-Libraries.md). |
+| `TODAY`, `ADD_DAYS`, `DAYS_BETWEEN` | Nothing further. |
+| `CALENDAR`, `IS_BUSINESS_DAY`, `ADD_BUSINESS_DAYS`, `BUSINESS_DAYS_BETWEEN` | A calendar set, provided by a content adapter. The Calendar content adapter provides calendar sets from files; see [Business Calendars](Configuration-Calendar.md). The set is named in the function's last argument, `'Calendars.<set>'`. |
+
+---
+
 ## Where to go next
 
-- [Business Calendars](Configuration-Calendar.md) - the calendars, sets and tables the functions read.
-- [Function Libraries](Function-Libraries.md) - calling functions and listing a library's functions.
-- [JDBC Application Development](Develop-JDBC.md) - the SQL you can use with them.
+- [Function Libraries](Function-Libraries.md) - calling functions from a statement.
+- [SDKs](SDKs.md) - the client libraries that send statements.

@@ -173,6 +173,28 @@ If different containers report different versions for the same component, the de
 
 ---
 
+## Function libraries
+
+A deployment's [function libraries](Function-Libraries.md) can be checked the same way: the functions each library offers are listed in the `functions` collection of the `library-adapter` API. Each function has:
+
+| Field | Meaning |
+|-------|---------|
+| `name` | The function's name, as a statement calls it. |
+| `returnType` | The type of the value it returns, such as `DECIMAL` or `BOOLEAN`. |
+| `description` | What it computes. |
+| `generatingRows` | `true` when it generates rows from its input's whole result, instead of computing a value per row. |
+| `readingRowState` | `true` when it reads the state of the row it is part of. |
+
+Select the library by its name. Every container that hosts the library returns the same list, so the response has one list per container. This lists the name and description of each `MFMath` function:
+
+```
+curl -s "http://mf-api-gateway:9090/api/library-adapter/v1/library=MFMath/functions/*/name,description"
+```
+
+The `*` selects every function in the collection, and the fields after it are the ones returned. Put a function's name in its place to read that function, such as `.../library=MFMath/functions/AVG`, or a test on a field to filter the collection, such as `.../functions/returnType=DECIMAL/name` for the names of the functions that return a `DECIMAL`.
+
+---
+
 ## Logs
 
 Two ways in:

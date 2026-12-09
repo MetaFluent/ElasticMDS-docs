@@ -21,4 +21,4 @@ New terms are defined in the [Glossary](Glossary.md).
 
 ## Already a MetaFluent v5 user?
 
-Your application code is fully compatible and runs unchanged. The new **MarketData** context and topic syntax add features - see [JMS Application Development](Develop-JMS.md).
+Your application code is fully compatible and runs unchanged. The new [**MarketData** context](Develop-JMS.md#the-marketdata-context-explicit-generic) and topic syntax add features - see [JMS Application Development](Develop-JMS.md) and [Developing Applications](Developing-Applications.md). You may want to take a look at our other [SDKs](SDKs.md).

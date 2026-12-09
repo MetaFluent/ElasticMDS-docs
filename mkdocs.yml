@@ -94,6 +94,7 @@ nav:
       - "Advanced": Deployment-Advanced.md
       - "TLS": Deployment-TLS.md
   - "Operations":
+      - "REST API": REST-API.md
       - "Monitoring & Diagnostics": Operations-Monitoring.md
       - "Logging": Operations-Logging.md
       - "Dashboard": Dashboard.md
@@ -103,27 +104,35 @@ nav:
   - "Diagnostic Cookbook":
       - "Tracing": Diagnostic-Cookbook.md
   - "Developing Applications":
-      - "JMS":
-          - "Overview": Develop-JMS.md
-          - "Worked Example: SimpleSubscriber": Example-SimpleSubscriber.md
-      - "JDBC":
-          - "Overview": Develop-JDBC.md
-          - "Worked Example: JDBCTestApp": Example-JDBCTestApp.md
-          - "Worked Example: JDBCMetadataApp": Example-JDBCMetadataApp.md
-      - "JS":
-          - "Overview": Develop-JS.md
-          - "Worked Example: smart-refresh-demo (command line)": Example-smart-refresh-demo.md
-          - "Worked Example: Smart Refresh Web Demo (browser)": Example-Smart-Refresh-Web-Demo.md
-      - "Content Model":
+      - "Overview": Developing-Applications.md
+      - "SDKs":
+          - "Overview": SDKs.md
+          - "JMS":
+              - "Overview": Develop-JMS.md
+              - "Worked Example: SimpleSubscriber": Example-SimpleSubscriber.md
+          - "JDBC":
+              - "Overview": Develop-JDBC.md
+              - "Worked Example: JDBCTestApp": Example-JDBCTestApp.md
+              - "Worked Example: JDBCMetadataApp": Example-JDBCMetadataApp.md
+          - "JS":
+              - "Overview": Develop-JS.md
+              - "Worked Example: smart-refresh-demo (command line)": Example-smart-refresh-demo.md
+              - "Worked Example: Smart Refresh Web Demo (browser)": Example-Smart-Refresh-Web-Demo.md
+      - "Topic Name Contexts":
           - "Market Data Context": Dynamic-Data-Conventions.md
           - "Entitlements Context": Entitlements-Context.md
-          - "Function Libraries": Function-Libraries.md
+      - "Function Libraries":
+          - "Overview": Function-Libraries.md
           - "Business Day Functions (MFDate)": Function-Library-MFDate.md
+          - "Math Functions (MFMath)": Function-Library-MFMath.md
+          - "Timer and Update Functions (MFUtil)": Function-Library-MFUtil.md
+          - "Finance Functions (MFFin)": Function-Library-MFFin.md
+          - "Geographic Functions (MFGeo)": Function-Library-MFGeo.md
+          - "Curve Interpolation Functions (MFInterpolation)": Function-Library-MFInterpolation.md
       - "Security":
           - "TLS": Develop-TLS.md
   - "Solutions Cookbook":
       - "Overview": Solutions-Cookbook.md
       - "One Consolidated Quote Across Feeds": Solution-Consolidated-Quote.md
   - "Reference":
-      - "REST API": REST-API.md
       - "Log Message Reference": Log-Message-Reference.md

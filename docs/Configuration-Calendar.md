@@ -1,6 +1,6 @@
 # Configuration: Business Calendars
 
-The calendar adapter publishes business calendars - which days are business days for a market or a site - as tables that SQL and functions read. Calendars come from files, and the adapter is built so that other kinds of source can be added. Its projector is `deploy-mf-projector-calendar`, image `mf-projector-calendar`.
+The Calendar content adapter publishes business calendars - which days are business days for a market or a site - as tables that SQL and functions read. Calendars come from files, and the adapter is built so that other kinds of source can be added. Its projector is `deploy-mf-projector-calendar`, image `mf-projector-calendar`.
 
 **Audience:** Operator, Developer.
 
@@ -18,7 +18,7 @@ Examples ship in the deployment's config resources: `calendars/sample/` with sam
 
 ## Settings
 
-Set these on the projector that carries the calendar adapter.
+Set these on the projector that carries the Calendar content adapter.
 
 | Property | Default | Meaning |
 |---|---|---|
