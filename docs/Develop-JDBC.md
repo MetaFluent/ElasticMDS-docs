@@ -21,8 +21,9 @@ To use a specific milestone, clone its tag instead - for example `-b MILESTONE-v
 The SDK contains:
 
 - `lib/metafluent.jdbc.jar` - the JDBC driver (`com.metafluent.jdbc.rtc.DriverImpl`). Add this one jar to your classpath to build against Elastic MDS.
-- `examples/src/...` - the source for the example applications, `FirstQuery` and `JDBCTestApp`.
-- `bin/JDBCTestApp.jar` - both examples prebuilt (with the driver bundled), so you can run them without building.
+- `examples/src/...` - the source for the example applications, `FirstQuery`, `JDBCTestApp` and `JDBCMetadataApp`.
+- `bin/JDBCTestApp.jar` - `FirstQuery` and `JDBCTestApp` prebuilt (with the driver bundled), so you can run them without building.
+- `bin/JDBCMetadataApp.jar` - `JDBCMetadataApp` prebuilt, which lists the tables a deployment serves ([worked example](Example-JDBCMetadataApp.md)).
 
 The driver registers itself, so `DriverManager` finds it automatically. Connection URLs take the form `jdbc:metafluent://<host>:<port>`, where the host and port are those of the session server (default port `8900`). If your environment needs the driver named explicitly, add `-Djdbc.drivers=com.metafluent.jdbc.rtc.DriverImpl`.
 
@@ -111,7 +112,7 @@ Notice the `Statement` is created `TYPE_SCROLL_SENSITIVE`. That is what makes th
 
 ## Data state: rows and statements
 
-Live data can be degraded for a while: a source disconnects, or part of the cluster is recovering. The driver tells you in two ways, one for each row and one for the statement as a whole.
+Live data can be degraded for a while: a source disconnects, or part of the cluster is recovering. The driver tells you in two ways, one for each row and one for the statement as a whole. Row state says what is known about each row's data; the statement's state says whether the shape of the result itself can be trusted.
 
 ### Each row's state
 
@@ -153,7 +154,7 @@ Row state is the signal for everyday interruptions. A query that does not select
 
 Elastic MDS also reports on the statement as a whole. You do not need to select anything to see it:
 
-- **Degraded.** `ResultSet.getWarnings()` returns a `SQLWarning`, "The statement's result is degraded: ...", with the reason. The rows stay readable. The warning goes away by itself when the statement is OK again, and `clearWarnings()` hides it until a different warning arises.
+- **Degraded.** `ResultSet.getWarnings()` returns a `SQLWarning`, "The statement's result is degraded: ...", with the reason. A statement is degraded when the structure of its result is in doubt, not when its rows are: a query on a chain, such as `Chains.RDF`, is degraded while any of the chain's header records is stale, whatever made it stale (the connection to the source is down, the source reports the service suspect, or the header's own status), because the membership the result is built from may be out of date. The warning names the first stale header and, when several are stale, how many. The rows stay readable, each with its own state. The warning goes away by itself when every header is OK again, and `clearWarnings()` hides it until a different warning arises. Rows going STALE never degrade a query that does not depend on them for its shape: a query on `Quotes.RDF` keeps its statement OK through a feed outage while its rows report STALE.
 - **Failed.** The next use of the result set throws a `SQLException`, "The statement failed after it was acknowledged: ...", with the reason. A failed statement does not recover: close the result set and run the query again if you still need the data.
 
 A good pattern is to check `getWarnings()` each time you refresh the result set, and to treat a `SQLException` from the result set as the end of that query.
@@ -174,24 +175,54 @@ When the session itself ends, its statements end with it: a statement already an
 
 Elastic MDS accepts **a subset of SQL-92** - a read-only query surface (`SELECT` and `CREATE VIEW ... SELECT`; there is no `INSERT`/`UPDATE`/`DELETE` of content). What is supported:
 
-- **Select list:** columns, `*`, `table.*`, column aliases with `AS`, arithmetic (`+ - * / %`), library functions such as `MFMath.AVG(BID, ASK) AS MID`, and a scalar sub-select of one column, alone or as an operand, such as `BID - (SELECT BID FROM Quotes.RDF WHERE RIC = 'VOD.L') AS VS_VOD`. A scalar sub-select that selects one aggregate may refer to the outer row through one equality, such as `(SELECT COUNT(*) FROM Trades.RDF AS t WHERE t.RIC = q.RIC) AS TRADES`.
+- **Select list:** columns, `*`, `table.*`, column aliases with `AS`, a text or number constant as a column, such as `'IDN' AS SOURCE` or `1 AS N` (text for a quoted string, decimal for a number; in a `UNION ALL`, a different constant in each `SELECT` tells you which one a row came from), arithmetic (`+ - * / %`), library functions such as `MFMath.AVG(BID, ASK) AS MID`, and a scalar sub-select of one column, alone or as an operand, such as `BID - (SELECT BID FROM Quotes.RDF WHERE RIC = 'VOD.L') AS VS_VOD`. A scalar sub-select that selects one aggregate may refer to the outer row through one equality, such as `(SELECT COUNT(*) FROM Trades.RDF AS t WHERE t.RIC = q.RIC) AS TRADES`.
 - **`WHERE`:** `= <> < <= > >=`, `[NOT] LIKE`, `[NOT] BETWEEN`, `IS [NOT] NULL`, `[NOT] IN` over a list or a sub-select, `[NOT] EXISTS (SELECT ...)`, and a comparison with a scalar sub-select, combined with `AND`, `OR`, `NOT` and parentheses.
+- **Dates:** write a date as the SQL literal `DATE '2031-05-15'`, as the JDBC escape `{d '2031-05-15'}`, or as text in the same form, `'2031-05-15'`. A date column compares with it in date order, as in `WHERE MATURITY >= DATE '2031-01-01'`. `getDate` returns a date column as a `java.sql.Date`, and `getString` returns it as `yyyy-MM-dd`.
 - **Joins:** `JOIN` / `INNER JOIN` or `LEFT JOIN`, each with an `ON` of one equality. The equality is on the joined table's key, and either the other table's key, a column of it (a foreign key), or an expression over the `FROM` table's columns, such as a library function. A foreign key matches the joined table's key by its text: a number matches when it is written with the same digits, so `8` matches the key `8` and `8.0` does not. Several joins may chain through earlier joined tables.
 - **Derived tables:** `FROM (SELECT ...) AS d`, and a grouped derived table joined on its grouping column, such as `LEFT JOIN (SELECT RIC, COUNT(*) AS TRADES FROM Trades.RDF GROUP BY RIC) AS t ON t.RIC = q.RIC`: each row reads its group's values. Several can be joined to one table, which gives aggregates from several tables per key without the row multiplication a join before `GROUP BY` would cause. `LEFT JOIN` keeps a row with no group; `JOIN` keeps only the rows with one.
-- **Grouping:** `GROUP BY` columns or expressions, the aggregates `SUM`, `AVG`, `COUNT` (including `COUNT(DISTINCT ...)`), `MIN` and `MAX`, `HAVING`, and `SELECT DISTINCT`.
-- **Ordering and limits:** `ORDER BY` columns, expressions, aliases or select-list positions, `ASC` or `DESC`; `LIMIT`, `OFFSET`, `TOP` and `FETCH FIRST`. `Statement.setMaxRows` also limits the rows; the smaller limit applies.
+- **Grouping:** `GROUP BY` columns or expressions, the aggregates `SUM`, `AVG`, `COUNT` (including `COUNT(DISTINCT ...)`), `MIN` and `MAX`, `HAVING`, and `SELECT DISTINCT`. `COUNT(*)` with no `GROUP BY` works over any table or view, including a chain, and follows the rows as they come and go; `GROUP BY`, `HAVING`, `DISTINCT`, `COUNT(column)` and the other aggregates work over tables with a fixed set of columns, not over views or chains.
+- **Ordering and limits:** `ORDER BY` columns, expressions, aliases or select-list positions, `ASC` or `DESC`, `NULLS FIRST` or `NULLS LAST`; `LIMIT`, `OFFSET`, `TOP` and `FETCH FIRST`. Without `NULLS FIRST` or `NULLS LAST`, a NULL sorts as the largest value: last under `ASC`, first under `DESC`. A market data row whose field is absent has a NULL there, so `ORDER BY BID DESC NULLS LAST` puts the rows with a bid first. `Statement.setMaxRows` also limits the rows; the smaller limit applies.
 - **`UNION` and `UNION ALL`** of `SELECT`s from tables, with an `ORDER BY` or `LIMIT` over the whole union.
 - **`CREATE VIEW ... SELECT`** (see below).
 
-Not supported: `CASE`, `CAST`, the `||` operator, `INTERSECT` / `EXCEPT`, `RIGHT` and `FULL OUTER JOIN`, `CROSS` and `NATURAL` joins, comma joins and `JOIN ... USING`. A statement that uses something outside the subset fails: `executeQuery` throws an `SQLException` whose message names what is not supported.
+Not supported: `CASE`, `CAST`, the `||` operator, `TIME` and `TIMESTAMP` literals, `INTERSECT` / `EXCEPT`, `RIGHT` and `FULL OUTER JOIN`, `CROSS` and `NATURAL` joins, comma joins and `JOIN ... USING`. A statement that uses something outside the subset fails: `executeQuery` throws an `SQLException` whose message names what is not supported.
 
 The row key is available as the column `_KEY` (often aliased, e.g. `SELECT _KEY AS RIC, ...`). Table names are schema-qualified (`Quotes.RDF`) - the same content model described in [Dynamic Data Conventions](Dynamic-Data-Conventions.md).
 
 ---
 
+## Checking a statement before you run it
+
+Elastic MDS can tell you what it will do with a statement without running it. The SQL analyzer that serves every driver is also reachable over the API gateway as the `sql-analyzer` API, and its `explain` resource answers with the decisions the analyzer takes while it builds the statement's request: the tables it resolved, how it read each `WHERE` term, and the shape of the request it built. Use it when a statement is refused or behaves unexpectedly, or to see whether a `WHERE` term is a key constraint before you rely on it.
+
+Send the SQL text as the body of a `POST`, as plain text:
+
+```bash
+curl -s -X POST -H 'Content-Type: text/plain' \
+  --data "SELECT RIC, BID, ASK FROM Quotes.RDF WHERE RIC IN ('VOD.L','BT.L')" \
+  http://mf-api-gateway:9090/api/sql-analyzer/v1/explain
+```
+
+The answer is a JSON document. Its `status` is `COMPLETE` when the analysis ran to the end, and `decisions` lists the stages in order, each with a one-line `fSummary` and the fields it rests on:
+
+| Stage | What it tells you |
+|---|---|
+| `PARSE` | The statement parsed, and the tables it names (a function library used in the statement appears as its own table). |
+| `TABLES` | The tables were resolved against the metadata published now. A table that is not deployed stops the analysis here. |
+| `WHERE_TERM` | One entry per `WHERE` term, with the decision taken for it: a key constraint of its table, or a condition applied to the rows. |
+| `REQUEST_BUILT` | The request that would be run: how many tables and child statements it has, whether it creates a view, and its distribution style. |
+
+A statement that cannot be built stops at the failing stage, and the answer carries the reason the driver would have put in its `SQLException`. A `GET` on the same resource answers the name of the catalog the analyzer serves. The `sql-analyzer` API is a singleton (see [REST API](REST-API.md#singletons-and-per-container-apis)), so there is no instance to choose. Nothing is subscribed or placed by an explanation: it is read-only and leaves no statement behind.
+
+---
+
 ## Browsing the tables
 
-Tools that browse a database through `DatabaseMetaData` see the tables you can query. `getCatalogs`, `getSchemas`, `getTableTypes` and `getTables` return every table, narrowed by the names and patterns you pass, as the JDBC documentation describes.
+Tools that browse a database through `DatabaseMetaData` see the tables you can query. `getCatalogs`, `getSchemas`, `getTableTypes` and `getTables` return every table, narrowed by the names and patterns you pass, as the JDBC documentation describes. These methods, and `getColumns`, answer at once with a complete snapshot of the catalogue as published when you ask: every table, view and function library the cluster has published, and the columns of the tables that publish their column lists. A table that appears later is in your next call. No statement is run for these calls, so the result sets are plain snapshots, not live result sets.
+
+`getTables` reports each table's `TABLE_TYPE`: `TABLE` for a table, `VIEW` for a view, and `FUNCTION_TABLE` for a function library. Views are listed as soon as they exist: the view a `CREATE VIEW` statement defines, and the chain view of a market-data table such as `Chains.RDF`. `getTableTypes` returns the types of the tables listed.
+
+The functions each library offers, and how to call them, are on [Function Libraries](Function-Libraries.md).
 
 `getColumns` returns the columns of tables with a fixed set of columns, such as tables read from a relational database or from files. A market-data table such as `Quotes.RDF` is listed by `getTables`, and `getColumns` returns no columns for it: its fields are those of the [content model](Dynamic-Data-Conventions.md).
 
@@ -206,6 +237,8 @@ try (ResultSet columns = metadata.getColumns(null, null, "%", null)) {
 ```
 
 The other `DatabaseMetaData` calls that return a result set, such as `getPrimaryKeys` and `getIndexInfo`, throw `SQLFeatureNotSupportedException`.
+
+The SDK's `bin/JDBCMetadataApp.jar` prints all of this for a deployment in one run: [Worked Example: JDBCMetadataApp](Example-JDBCMetadataApp.md).
 
 ---
 
@@ -226,9 +259,9 @@ The view is live like any other content: its rows update as the underlying marke
 ## Where to go next
 
 - [JMS Application Development](Develop-JMS.md) - subscribe to the same content and stream it.
+- [Solutions Cookbook](Solutions-Cookbook.md) - solutions built from statements, such as one consolidated quote across feeds.
 - [Worked Example: JDBCTestApp](Example-JDBCTestApp.md) - the full command-line query tool, section by section.
 - [Developing with TLS](Develop-TLS.md) - connect over TLS.
-- [Geospatial Functions (MFGeo)](Develop-Geospatial.md) - distance, region and nearest-point functions in SQL, including as join keys.
 - [Dynamic Data Conventions](Dynamic-Data-Conventions.md) - the field and content model behind the tables you query.
 - [Architecture: Basics](Architecture-Basics.md) - the model behind the API.
 - [Glossary](Glossary.md) - definitions of the terms used here.

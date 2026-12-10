@@ -49,6 +49,7 @@ one kind of source; a deployment runs the projectors it needs.
 |-------|-----------------------|----------------|
 | `mf-projector-rdbms` | Exposes tables from any JDBC-compliant relational database as content. The JDBC driver is supplied by the operator. | `deploy-mf-projector-rdbms` |
 | `mf-projector-socrata` _(forthcoming)_ | Exposes datasets from a Socrata open-data platform as content. | _(forthcoming)_ |
+| `mf-projector-calendar` | Publishes business calendars from files as tables that SQL and date functions read. See [Configuration: Business Calendars](Configuration-Calendar.md). | `deploy-mf-projector-calendar` |
 
 ### Computed content
 
@@ -60,11 +61,12 @@ The compute projector hosts **computation libraries**. The `intrinsic` library i
 base platform and always present; the others are available.
 
 - **`intrinsic`** - the built-in SQL arithmetic and comparison operators: `+`, `-`, `*`, `/`, `=`, `<`, `<=`, `>`, `>=`. Always available as part of the base platform.
-- **`basic`** - elementary utility functions: ripple, timer, and update-tracking fields.
-- **`math`** - mathematical and statistical functions: minimum, maximum, average, weighted moving average, and random.
-- **`interpolation`** - curve interpolation (polynomial, and by index or date), plus ad-hoc expression fields.
-- **`dates`** _(forthcoming)_ - date manipulation functions.
-- **`finance`** _(forthcoming)_ - finance-related mathematical functions.
+- **`basic`** - timer and update-tracking functions. See [Timer and Update Functions (MFUtil)](Function-Library-MFUtil.md).
+- **`math`** - minimum, maximum, average, weighted moving average, and random. See [Math Functions (MFMath)](Function-Library-MFMath.md).
+- **`date`** - dates, and business days over a calendar. See [Business Day Functions (MFDate)](Function-Library-MFDate.md).
+- **`finance`** - quote measures, changes, moving averages, bars, day counts and coupon dates. See [Finance Functions (MFFin)](Function-Library-MFFin.md).
+- **`geo`** - distances, radius and box tests, cells, regions and nearest points. See [Geographic Functions (MFGeo)](Function-Library-MFGeo.md).
+- **`interpolation`** - curve interpolation, by index or by date. See [Curve Interpolation Functions (MFInterpolation)](Function-Library-MFInterpolation.md).
 
 ---
 

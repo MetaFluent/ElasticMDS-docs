@@ -47,7 +47,7 @@ The `mf-projector-mds`, `mf-projector-mama`, and `mf-mds-consolidated` packages 
    ln -s /opt/openmama/config app/mama/config
    ```
 
-2. **Bridge specification.** In `app/config/deployment-config/resources/mama-adapter/`, copy `mama-spec-sample.json.txt` to `mama-spec.json` and edit it to describe your bridges and feeds.
+2. **Bridge specification.** In `app/config/deployment-config/resources/mama-adapter/`, copy `mama-spec-sample.json.txt` to `mama-spec.json` and edit it to describe your bridges and feeds. A feed is served by one adapter: name a feed in the MAMA specification only if the ETA adapter of the same projector does not also read it, or exclude it from the ETA adapter's feeds. Two adapters reading the same feed would publish the same table twice.
 
 To run a projector with ETA feeds only, turn the MAMA adapter off by setting `METAFLUENT_MAMA_DISABLED=true` in the launch environment.
 
@@ -70,6 +70,8 @@ export JAVA_HOME=/usr/lib/jvm/java-17
 - `./run --enable-osgi-console` - foreground, with the interactive OSGi console.
 
 If `JAVA_HOME` is not set, `run` stops with a clear error rather than guessing. `app/logs/` must be writable by the account you run as.
+
+To tune a component's heap, garbage collector or other JVM options, set the `METAFLUENT_JVM_*` variables in the environment you start `run` in - see [JVM memory and options](Configuration-Advanced.md#jvm-memory-and-options). The heap dump and GC log land in `app/logs/`.
 
 ---
 

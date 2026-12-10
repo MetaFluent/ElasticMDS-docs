@@ -42,6 +42,8 @@ A redundant deployment adds a `STANDBY` for each protected service, sitting at `
 
 So healthy is: every `ACTIVE`/`n/a` component `FULLY_OPERATIONAL`, and every `STANDBY` at `RESOURCE_COMPLETE`. Anything else is your signal to drill in.
 
+If you run [Scout](AI-Troubleshooting.md#scout-in-your-container-list), the AI-assisted troubleshooting server, it appears in this list as `mf-scout` for as long as it runs.
+
 ---
 
 ## Which part is broken?
@@ -112,7 +114,7 @@ curl -s "http://mf-api-gateway:9090/api/application-state/v1/*/name,system"
 ]
 ```
 
-`summary.loadAverage` and `summary.memoryUsedPercent` give load and memory pressure at a glance.
+`summary.loadAverage` and `summary.memoryUsedPercent` give load and memory pressure at a glance. To change how much memory a component's JVM uses, see [JVM memory and options](Configuration-Advanced.md#jvm-memory-and-options).
 
 **Servers and shards - throughput.** The push distribution server reports per-shard delivery stats, and whether the system has had to protect a slow consumer:
 
@@ -171,11 +173,33 @@ If different containers report different versions for the same component, the de
 
 ---
 
+## Function libraries
+
+A deployment's [function libraries](Function-Libraries.md) can be checked the same way: the functions each library offers are listed in the `functions` collection of the `library-adapter` API. Each function has:
+
+| Field | Meaning |
+|-------|---------|
+| `name` | The function's name, as a statement calls it. |
+| `returnType` | The type of the value it returns, such as `DECIMAL` or `BOOLEAN`. |
+| `description` | What it computes. |
+| `generatingRows` | `true` when it generates rows from its input's whole result, instead of computing a value per row. |
+| `readingRowState` | `true` when it reads the state of the row it is part of. |
+
+Select the library by its name. Every container that hosts the library returns the same list, so the response has one list per container. This lists the name and description of each `MFMath` function:
+
+```
+curl -s "http://mf-api-gateway:9090/api/library-adapter/v1/library=MFMath/functions/*/name,description"
+```
+
+The `*` selects every function in the collection, and the fields after it are the ones returned. Put a function's name in its place to read that function, such as `.../library=MFMath/functions/AVG`, or a test on a field to filter the collection, such as `.../functions/returnType=DECIMAL/name` for the names of the functions that return a `DECIMAL`.
+
+---
+
 ## Logs
 
 Two ways in:
 
-- **On disk.** Every component writes to its log directory - the same place the configuration reports land (see [Configuration: Basics](Configuration-Basics.md)).
+- **On disk.** Every component writes to its log directory - the same place the configuration reports land (see [Configuration: Basics](Configuration-Basics.md)). The JVM's garbage-collection log (`gc-<component>.log`) and, after an `OutOfMemoryError`, a heap dump are written there too ([JVM memory and options](Configuration-Advanced.md#always-on-behaviour)).
 - **Over the gateway**, where the deployment exposes the log service - ask for recent errors:
 
   ```
