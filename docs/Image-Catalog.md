@@ -61,7 +61,7 @@ The compute projector hosts **computation libraries**. The `intrinsic` library i
 base platform and always present; the others are available.
 
 - **`intrinsic`** - the built-in SQL arithmetic and comparison operators: `+`, `-`, `*`, `/`, `=`, `<`, `<=`, `>`, `>=`. Always available as part of the base platform.
-- **`basic`** - timer and update-tracking functions. See [Timer and Update Functions (MFUtil)](Function-Library-MFUtil.md).
+- **`basic`** - timers, update tracking, rounding and formatting. See [Utility Functions (MFUtil)](Function-Library-MFUtil.md).
 - **`math`** - minimum, maximum, average, weighted moving average, and random. See [Math Functions (MFMath)](Function-Library-MFMath.md).
 - **`date`** - dates, and business days over a calendar. See [Business Day Functions (MFDate)](Function-Library-MFDate.md).
 - **`finance`** - quote measures, changes, moving averages, bars, day counts and coupon dates. See [Finance Functions (MFFin)](Function-Library-MFFin.md).

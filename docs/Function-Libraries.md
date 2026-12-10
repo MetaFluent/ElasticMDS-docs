@@ -11,7 +11,7 @@ A statement can compute values the source never sent: a mid-price, a conflation 
 | Library | What it is for |
 |---|---|
 | [Math Functions (MFMath)](Function-Library-MFMath.md) | Averages, largest and smallest of several values, weighted moving averages, and random values. |
-| [Timer and Update Functions (MFUtil)](Function-Library-MFUtil.md) | Timers, update tests and conflation conditions. |
+| [Utility Functions (MFUtil)](Function-Library-MFUtil.md) | Timers, update tests and conflation conditions; rounding and formatting. |
 | [Finance Functions (MFFin)](Function-Library-MFFin.md) | Mid-price and spread, bars, moving averages and bands, day-count fractions and coupon dates. |
 | [Business Day Functions (MFDate)](Function-Library-MFDate.md) | Dates, and business days over a calendar. |
 | [Geographic Functions (MFGeo)](Function-Library-MFGeo.md) | Distances, radius and box tests, cells, regions and nearest points. |

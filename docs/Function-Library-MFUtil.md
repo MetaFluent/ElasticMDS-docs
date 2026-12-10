@@ -1,6 +1,6 @@
-# Timer and Update Functions (MFUtil)
+# Utility Functions (MFUtil)
 
-The `MFUtil` library controls when a statement delivers: a timer that ticks on a fixed period, a test for whether an input just updated, and the value an input had before its latest update. Its best-known use is conflation, which limits a subscription to one message per period.
+The `MFUtil` library holds general-purpose functions: a timer that ticks on a fixed period, a test for whether an input just updated, and functions that round and format values. Its best-known use is conflation, which limits a subscription to one message per period.
 
 **Audience:** Developer.
 
@@ -14,7 +14,8 @@ Call a function by library and function name, as any [function library](Function
 |---|---|---|
 | `MFUtil.TIMER([time [, unit]])` | INTEGER | Ticks every `time` of `unit`: 1 on the tick, 0 otherwise. `time` is 1000 and `unit` is `'MILLISECONDS'` when omitted. `unit` is text naming a time unit such as `'MILLISECONDS'` or `'SECONDS'`. |
 | `MFUtil.UPDATED(x1, ..., xn)` | BOOLEAN | True when any of its inputs updated in the current update event, otherwise false. |
-| `MFUtil.RIPPLE(x)` | DECIMAL | The value `x` had before its most recent update. |
+| `MFUtil.ROUND(x, places [, mode])` | DECIMAL | `x` rounded to `places` decimal places. `places` is a whole number from -19 to 19: a negative number rounds to tens, hundreds and so on. `mode` is optional text: `'HALF_UP'` (the default; a half goes away from zero) or `'HALF_EVEN'` (a half goes to the even neighbour). The result is a number with exactly `places` places, so it still sorts and compares. |
+| `MFUtil.FORMAT(value, pattern)` | STRING | `value` as text by `pattern`. A number takes a Java number pattern such as `'#,##0.00'` and is rounded half up. A DATE takes a Java date pattern such as `'yyyy/MM/dd'`, with English month and day names. The text is the same wherever the statement runs: numbers use a point for decimals and a comma for grouping. |
 
 `NOT MFUtil.UPDATED(...)` is supported.
 
@@ -28,7 +29,23 @@ Put a timer inside `UPDATED` to make it a condition: `MFUtil.UPDATED(MFUtil.TIME
 
 ---
 
-## Example
+## Rounding and formatting
+
+`places`, `mode` and `pattern` are constants written in the statement, not columns. `mode` is written exactly `'HALF_UP'` or `'HALF_EVEN'`, in capitals. Rounding is done in decimal, so `MFUtil.ROUND(1.005, 2)` is 1.01.
+
+`FORMAT` formats numbers and dates. Text is not formatted, even text that reads as a date: give `FORMAT` a DATE, for example the result of `MFDate.ADD_DAYS`.
+
+A pattern that is not valid is refused when the statement is analyzed. For a column, the pattern is checked against the column's own type when its first value arrives: a pattern that does not suit that type gives NULL.
+
+---
+
+## Results that are NULL
+
+When an input is NULL the result is NULL: for `ROUND` a blank number, for `FORMAT` empty text. A value that is not a number, or for `FORMAT` not a number or a DATE, also gives NULL.
+
+---
+
+## Examples
 
 This [JMS selector](Develop-JMS.md#selectors) delivers `BID`, `ASK` and `TRDPRC_1` at most four times a second, and immediately whenever `TRDPRC_1` changes:
 
@@ -38,16 +55,27 @@ BID,ASK,TRDPRC_1 WHERE MFUtil.UPDATED(MFUtil.TIMER(250, 'MILLISECONDS'), TRDPRC_
 
 The same condition works in the `WHERE` clause of a SQL statement over `Quotes.RDF`.
 
+This statement gives each instrument's mid-price rounded to two places, as a number and as text with grouping:
+
+```sql
+SELECT RIC,
+       MFUtil.ROUND(MFMath.AVG(BID, ASK), 2) AS MID,
+       MFUtil.FORMAT(MFUtil.ROUND(MFMath.AVG(BID, ASK), 2), '#,##0.00') AS MID_TEXT
+FROM Quotes.RDF
+```
+
+A mid-price of 1234567.125 gives `MID` 1234567.13 and `MID_TEXT` `1,234,567.13`. A date is formatted the same way: `MFUtil.FORMAT(MFDate.ADD_DAYS(TRADE_DATE, 1), 'dd MMM yyyy')` gives `26 Nov 2026` for a trade date of 2026-11-25.
+
 ---
 
 ## What this library needs in a deployment
 
-Every function of this library works on the inputs in its own arguments and on the clock.
+Every function of this library works on the inputs in its own arguments and on the clock. The examples above also call `MFMath` and `MFDate`, which are libraries of their own.
 
 | To use | The deployment needs |
 |---|---|
 | Any function of the library | The MFUtil [function library](Function-Libraries.md). |
-| `TIMER`, `UPDATED`, `RIPPLE` | Nothing further. |
+| `TIMER`, `UPDATED`, `ROUND`, `FORMAT` | Nothing further. |
 
 ---
 

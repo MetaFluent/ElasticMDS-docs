@@ -126,7 +126,7 @@ nav:
           - "Overview": Function-Libraries.md
           - "Business Day Functions (MFDate)": Function-Library-MFDate.md
           - "Math Functions (MFMath)": Function-Library-MFMath.md
-          - "Timer and Update Functions (MFUtil)": Function-Library-MFUtil.md
+          - "Utility Functions (MFUtil)": Function-Library-MFUtil.md
           - "Finance Functions (MFFin)": Function-Library-MFFin.md
           - "Geographic Functions (MFGeo)": Function-Library-MFGeo.md
           - "Curve Interpolation Functions (MFInterpolation)": Function-Library-MFInterpolation.md
