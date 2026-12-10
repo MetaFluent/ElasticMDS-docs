@@ -1,6 +1,6 @@
 # Configuration Reference
 
-This is a reference you get **from the product**, not one this guide ships. Elastic MDS carries its own configuration reference in two complementary forms, each always accurate for the exact release you run:
+This is a reference you get **from the product**, not one this guide ships. StreamLens carries its own configuration reference in two complementary forms, each always accurate for the exact release you run:
 
 - the **annotated properties files** baked into each image, which explain what every setting *means*, and
 - the **live self-report** over the gateway, which shows what every setting is *set to*.
@@ -13,7 +13,7 @@ This is a reference you get **from the product**, not one this guide ships. Elas
 
 ## Why there is no master list here
 
-A printed table of "every setting and its default" would be wrong almost immediately. The complete set of settings, and their defaults, depends on the **version** you run and on which **components** your deployment includes. So rather than reproduce a table that would rot, Elastic MDS ships the reference inside the product, version-stamped, and lets the running system report itself.
+A printed table of "every setting and its default" would be wrong almost immediately. The complete set of settings, and their defaults, depends on the **version** you run and on which **components** your deployment includes. So rather than reproduce a table that would rot, StreamLens ships the reference inside the product, version-stamped, and lets the running system report itself.
 
 ---
 

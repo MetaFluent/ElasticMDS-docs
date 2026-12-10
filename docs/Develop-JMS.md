@@ -1,6 +1,6 @@
 # JMS Application Development
 
-This guide shows how to build a JMS application that subscribes to content from Elastic MDS. Elastic MDS is a JMS provider: you use the standard JMS API - either the `javax.jms` or the `jakarta.jms` namespace is supported - and the MetaFluent provider supplies the connection factory, connection, session, and subscriptions.
+This guide shows how to build a JMS application that subscribes to content from StreamLens. StreamLens is a JMS provider: you use the standard JMS API - either the `javax.jms` or the `jakarta.jms` namespace is supported - and the MetaFluent provider supplies the connection factory, connection, session, and subscriptions.
 
 **Audience:** Java developers (the same model applies to the .NET and C bindings). No prior MetaFluent knowledge assumed.
 
@@ -20,7 +20,7 @@ To use a specific milestone, clone its tag instead - for example `-b MILESTONE-v
 
 The SDK contains:
 
-- `lib/metafluent.jms.jar` - the JMS provider. Add this one jar to your classpath to build against Elastic MDS. It includes both the `javax.jms` and `jakarta.jms` interfaces, so you do not need a separate JMS API jar and can develop against either namespace.
+- `lib/metafluent.jms.jar` - the JMS provider. Add this one jar to your classpath to build against StreamLens. It includes both the `javax.jms` and `jakarta.jms` interfaces, so you do not need a separate JMS API jar and can develop against either namespace.
 - `examples/src/...` - the source for the example applications, including `SimpleSubscriber`. A `jakarta.jms` version of `SimpleSubscriber` is also provided.
 - `bin/*.jar` - the examples prebuilt, so you can run them without building.
 
@@ -108,7 +108,7 @@ Content is delivered as JMS `MapMessage`s. Each message carries a type, which th
 - **Status** - a change in the state of the data stream: `OK`, `STALE` (the source may be disconnected), `CLOSED`, `DENIED` (not entitled), or `INVALID` (the request could not be satisfied). `CLOSED`, `DENIED` and `INVALID` end the stream; see [Dynamic Data Conventions](Dynamic-Data-Conventions.md#stream-state).
 - **Stream update** - on a multi-stream subscription (a table, view, or multi-key topic), signals a new stream or a change in the collection's ordering. An application that does not maintain collection order can ignore it.
 
-A subscription Elastic MDS cannot satisfy fails when you create it: `createSubscriber` or `setMessageListener` throws a `JMSException` whose message gives the reason, for example a table that does not exist or a topic name with too few parts, and nothing is delivered for it. A key the source does not know is different: the statement is good, so the subscription is created and its stream ends at once with an `INVALID` Status.
+A subscription StreamLens cannot satisfy fails when you create it: `createSubscriber` or `setMessageListener` throws a `JMSException` whose message gives the reason, for example a table that does not exist or a topic name with too few parts, and nothing is delivered for it. A key the source does not know is different: the statement is good, so the subscription is created and its stream ends at once with an `INVALID` Status.
 
 Interpreting these messages correctly - the field and property conventions, the message-type and state codes, the multi-stream details, and how to read the field values - is covered in detail in [Dynamic Data Conventions](Dynamic-Data-Conventions.md). The `com.metafluent.jms.common.DynamicDataConventions` class defines the property names and type codes used throughout.
 

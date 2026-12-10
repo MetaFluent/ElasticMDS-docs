@@ -10,9 +10,9 @@ Definitions of the terms used across this documentation. Each term is defined on
 
 **Composition** - A Docker Compose recipe that wires a set of Elastic MDS images together into a running deployment - for example, the Docker Compose file behind the [Demo](Cookbook-Deploy-Demo.md) cookbook entry, the one the [Quick Start](Quick-Start.md) uses. Compositions are **worked templates** for the deployment topologies: ideal for development, evaluation, and single-host lab or on-premises use, and a starting point you adapt. A conventional install needs no composition at all, and production at scale runs the same service catalog on **Kubernetes**. See [Deployment: Basics](Deployment-Basics.md) and [Deployment: Advanced](Deployment-Advanced.md).
 
-**Content** - The data Elastic MDS delivers to applications, whether real-time (continuously updating) or static. Content is represented as tables of fields; each unit of content is identified so that an application can request it and the platform can locate and deliver it.
+**Content** - The data StreamLens delivers to applications, whether real-time (continuously updating) or static. Content is represented as tables of fields; each unit of content is identified so that an application can request it and the platform can locate and deliver it.
 
-**Content adapter** - A component that understands a particular kind of data source - a market-data feed, a relational database, a set of files - and represents that source's data as Elastic MDS content. Each source type has its own adapter; the rest of the system works against content uniformly.
+**Content adapter** - A component that understands a particular kind of data source - a market-data feed, a relational database, a set of files - and represents that source's data as StreamLens content. Each source type has its own adapter; the rest of the system works against content uniformly.
 
 **Content table** - The representation of content as a set of fields with identified rows. Applications read content tables with SQL or subscribe to them by topic.
 
@@ -20,11 +20,11 @@ Definitions of the terms used across this documentation. Each term is defined on
 
 **Deployment project** - A repository that packages the configuration and the `start` / `stop` scripts for running one Elastic MDS image - for example, `deploy-mf-mds-consolidated`. Each deployment project pairs with a corresponding image; the [Image Catalog](Image-Catalog.md) lists them. See [Deployment: Basics](Deployment-Basics.md).
 
-**Distribution** - How requested content reaches an application over the wire. Elastic MDS delivers content by push or by refresh (see those entries). See [Architecture: Advanced](Architecture-Advanced.md).
+**Distribution** - How requested content reaches an application over the wire. StreamLens delivers content by push or by refresh (see those entries). See [Architecture: Advanced](Architecture-Advanced.md).
 
 **Elastic MDS** - MetaFluent's Market Data System: an enterprise platform that gives applications unified, standards-based access to real-time and non-real-time content. It is built on the StreamLens framework.
 
-**Entitlement** - A rule that controls which content an application or user may access. Elastic MDS enforces the entitlements of the underlying data sources, at the row and field level where required. See [Access Control](Access-Control.md).
+**Entitlement** - A rule that controls which content an application or user may access. StreamLens enforces the entitlements of the underlying data sources, at the row and field level where required. See [Access Control](Access-Control.md).
 
 **Image** - In push distribution, the initial snapshot of a content item's current field values, delivered when an application first subscribes, ahead of any updates. See [JMS Application Development](Develop-JMS.md).
 
@@ -38,11 +38,11 @@ Definitions of the terms used across this documentation. Each term is defined on
 
 **Refresh** - A distribution mode in which the application reads the current values of content when it needs them, rather than receiving every change. See [Architecture: Advanced](Architecture-Advanced.md).
 
-**Session** - An application's authenticated connection to Elastic MDS, together with the context under which it accesses content.
+**Session** - An application's authenticated connection to StreamLens, together with the context under which it accesses content.
 
 **Simulator** - A component that replays recorded market data as a stream, used to supply content for evaluation without connecting a real data source - the `mf-eta-simulator` in the [Quick Start](Quick-Start.md).
 
-**StreamLens** - The integration framework that Elastic MDS is built on. It provides the platform services - session management, content orchestration, distribution, and monitoring - that content services use.
+**StreamLens** - The integration framework that provides the platform services - session management, content orchestration, distribution, and monitoring - that content services use. Elastic MDS is built on the StreamLens integration framework.
 
 **Topic** - The name by which an application subscribes to a unit of content over JMS. How a topic name is interpreted depends on the context in effect (see Context).
 

@@ -1,8 +1,8 @@
 # Developing Applications
 
-An application reaches Elastic MDS content through one of the SDKs, addresses that content by name, and can ask for values computed from it. This section covers each of those in turn.
+An application reaches StreamLens content through one of the SDKs, addresses that content by name, and can ask for values computed from it. This section covers each of those in turn.
 
-**Audience:** developers building applications on Elastic MDS. No prior MetaFluent knowledge assumed.
+**Audience:** developers building applications on StreamLens. No prior MetaFluent knowledge assumed.
 
 ---
 

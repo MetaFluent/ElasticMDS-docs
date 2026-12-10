@@ -17,7 +17,7 @@ A server has to answer two questions that sound the same but are not:
 
 They diverge the moment a server has more than one address, or an address that is not directly reachable from where the client sits - a Docker bridge IP, a Kubernetes pod behind a Service, a cloud instance behind NAT. A server can listen on every interface it owns and still have to tell each client one *specific, routable-from-that-client* address. Getting bind right is easy; getting advertise right is the whole game.
 
-Elastic MDS resolves a host at **three** separate moments:
+StreamLens resolves a host at **three** separate moments:
 
 | Moment | Question | Resolved from |
 |--------|----------|---------------|

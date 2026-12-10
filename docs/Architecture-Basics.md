@@ -1,6 +1,6 @@
 # Architecture: Basics
 
-Elastic MDS gives applications unified, standards-based access to high volumes of real-time and non-real-time data drawn from many sources. This page describes the components the system is built from and how a request flows through them, at a conceptual level. The mechanisms behind distribution, elasticity, and resilience are covered in [Architecture: Advanced](Architecture-Advanced.md).
+StreamLens gives applications unified, standards-based access to high volumes of real-time and non-real-time data drawn from many sources. This page describes the components the system is built from and how a request flows through them, at a conceptual level. The mechanisms behind distribution, elasticity, and resilience are covered in [Architecture: Advanced](Architecture-Advanced.md).
 
 Elastic MDS is built on the **StreamLens** integration framework.
 
@@ -12,7 +12,7 @@ Elastic MDS is built on the **StreamLens** integration framework.
 
 An enterprise holds data across many systems - market-data feeds, databases, files, message buses - each with its own access method, format, and update behaviour. An application that needs to combine that data, and to act on it as it changes, otherwise has to integrate each source directly.
 
-Elastic MDS presents all of that content through a small set of standard interfaces - **JMS, JDBC, and SQL** - regardless of where the content originates or whether it is real-time or static. An application works against one consistent representation of content, using interfaces it already knows.
+StreamLens presents all of that content through a small set of standard interfaces - **JMS, JDBC, and SQL** - regardless of where the content originates or whether it is real-time or static. An application works against one consistent representation of content, using interfaces it already knows.
 
 ---
 
@@ -43,7 +43,7 @@ Reading from the data outward:
 - **Content** - the data itself, whether real-time (continuously updating) or static. Content is represented as tables of fields; each unit of content is identified so that an application can request it and the platform can locate and deliver it.
 - **Content adapter** - the component that understands a particular kind of source (a market-data feed, a relational database, a set of files) and represents that source's data as platform content. Each source type has its own adapter; the rest of the system works against content uniformly, without regard to the source.
 - **Query** - how an application states what content it wants. Applications use familiar mechanisms - an SQL statement, a topic subscription - and do not need to know which adapter or host holds the data.
-- **Distribution** - how content reaches an application once it has been requested. Elastic MDS supports delivery by push (each change is sent as it happens) and by refresh (the application reads current values when it needs them). The distinctions are covered in [Architecture: Advanced](Architecture-Advanced.md).
+- **Distribution** - how content reaches an application once it has been requested. StreamLens supports delivery by push (each change is sent as it happens) and by refresh (the application reads current values when it needs them). The distinctions are covered in [Architecture: Advanced](Architecture-Advanced.md).
 - **Session** - an application's authenticated connection and the context under which it accesses content.
 - **API gateway** - the deployment's REST control surface, aggregating every component so that a single request can read state or statistics from across the system.
 
@@ -97,7 +97,7 @@ You read these states on a running system over the gateway - see [Operations: Mo
 
 ## Standard interfaces, existing skills
 
-Content is accessed through the industry standards - **JMS, JDBC, and SQL** (the query language is a subset of **SQL-92**). The deployment is monitored and controlled over a standard **REST** API. A developer who knows those already knows how to work against Elastic MDS.
+Content is accessed through the industry standards - **JMS, JDBC, and SQL** (the query language is a subset of **SQL-92**). The deployment is monitored and controlled over a standard **REST** API. A developer who knows those already knows how to work against StreamLens.
 
 Applications written for MetaFluent v5 are fully compatible and run unchanged - they continue to use the existing `com.metafluent.jms_context.mds` context exactly as before. The new **MarketData** context unlocks additional features. See [JMS Application Development](Develop-JMS.md).
 

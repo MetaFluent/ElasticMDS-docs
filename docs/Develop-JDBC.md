@@ -1,6 +1,6 @@
 # JDBC Application Development
 
-Elastic MDS content is also reachable over standard **JDBC**: you connect with the MetaFluent JDBC driver, run a `SELECT`, and read rows through a `ResultSet` - the API you already know. It is the same content the [JMS Application Development](Develop-JMS.md) guide subscribes to; JMS *streams* it to you, JDBC lets you *query* it with SQL.
+StreamLens content is also reachable over standard **JDBC**: you connect with the MetaFluent JDBC driver, run a `SELECT`, and read rows through a `ResultSet` - the API you already know. It is the same content the [JMS Application Development](Develop-JMS.md) guide subscribes to; JMS *streams* it to you, JDBC lets you *query* it with SQL.
 
 **Audience:** Java developers (the JDBC model is standard; only the driver and connection are MetaFluent-specific). No prior MetaFluent knowledge assumed.
 
@@ -20,7 +20,7 @@ To use a specific milestone, clone its tag instead - for example `-b MILESTONE-v
 
 The SDK contains:
 
-- `lib/metafluent.jdbc.jar` - the JDBC driver (`com.metafluent.jdbc.rtc.DriverImpl`). Add this one jar to your classpath to build against Elastic MDS.
+- `lib/metafluent.jdbc.jar` - the JDBC driver (`com.metafluent.jdbc.rtc.DriverImpl`). Add this one jar to your classpath to build against StreamLens.
 - `examples/src/...` - the source for the example applications, `FirstQuery`, `JDBCTestApp` and `JDBCMetadataApp`.
 - `bin/JDBCTestApp.jar` - `FirstQuery` and `JDBCTestApp` prebuilt (with the driver bundled), so you can run them without building.
 - `bin/JDBCMetadataApp.jar` - `JDBCMetadataApp` prebuilt, which lists the tables a deployment serves ([worked example](Example-JDBCMetadataApp.md)).
@@ -152,7 +152,7 @@ Row state is the signal for everyday interruptions. A query that does not select
 
 ### The statement's state
 
-Elastic MDS also reports on the statement as a whole. You do not need to select anything to see it:
+StreamLens also reports on the statement as a whole. You do not need to select anything to see it:
 
 - **Degraded.** `ResultSet.getWarnings()` returns a `SQLWarning`, "The statement's result is degraded: ...", with the reason. A statement is degraded when the structure of its result is in doubt, not when its rows are: a query on a chain, such as `Chains.RDF`, is degraded while any of the chain's header records is stale, whatever made it stale (the connection to the source is down, the source reports the service suspect, or the header's own status), because the membership the result is built from may be out of date. The warning names the first stale header and, when several are stale, how many. The rows stay readable, each with its own state. The warning goes away by itself when every header is OK again, and `clearWarnings()` hides it until a different warning arises. Rows going STALE never degrade a query that does not depend on them for its shape: a query on `Quotes.RDF` keeps its statement OK through a feed outage while its rows report STALE.
 - **Failed.** The next use of the result set throws a `SQLException`, "The statement failed after it was acknowledged: ...", with the reason. A failed statement does not recover: close the result set and run the query again if you still need the data.
@@ -164,7 +164,7 @@ A good pattern is to check `getWarnings()` each time you refresh the result set,
 The driver recovers from a lost connection by itself, for as long as the session lasts; your `ResultSet` keeps working and needs no action from your application.
 
 - While the driver reconnects, rows keep updating, and neither the rows nor the statement change state because of the interruption alone. If a row's data cannot be refreshed in the meantime, that row goes STALE and recovers as described above.
-- If Elastic MDS has to start your statement again after the interruption, the rows you already have stay readable, marked STALE, until the restarted statement's rows replace them.
+- If StreamLens has to start your statement again after the interruption, the rows you already have stay readable, marked STALE, until the restarted statement's rows replace them.
 - The driver writes an INFO line to your application's log when it loses the connection and when it reconnects. If an interruption lasts longer than the session's retry limit allows, it also logs one WARNING, `MF-RFR-007` (see the [Log Message Reference](Log-Message-Reference.md)).
 
 When the session itself ends, its statements end with it: a statement already answered fails (the next use of the result set throws a `SQLException`, "The statement failed after it was acknowledged: The session ended: ..."), and an `executeQuery` still waiting for its answer throws.
@@ -173,7 +173,7 @@ When the session itself ends, its statements end with it: a statement already an
 
 ## The SQL you can use
 
-Elastic MDS accepts **a subset of SQL-92** - a read-only query surface (`SELECT` and `CREATE VIEW ... SELECT`; there is no `INSERT`/`UPDATE`/`DELETE` of content). What is supported:
+StreamLens accepts **a subset of SQL-92** - a read-only query surface (`SELECT` and `CREATE VIEW ... SELECT`; there is no `INSERT`/`UPDATE`/`DELETE` of content). What is supported:
 
 - **Select list:** columns, `*`, `table.*`, column aliases with `AS`, a text or number constant as a column, such as `'IDN' AS SOURCE` or `1 AS N` (text for a quoted string, decimal for a number; in a `UNION ALL`, a different constant in each `SELECT` tells you which one a row came from), arithmetic (`+ - * / %`), library functions such as `MFMath.AVG(BID, ASK) AS MID`, and a scalar sub-select of one column, alone or as an operand, such as `BID - (SELECT BID FROM Quotes.RDF WHERE RIC = 'VOD.L') AS VS_VOD`. A scalar sub-select that selects one aggregate may refer to the outer row through one equality, such as `(SELECT COUNT(*) FROM Trades.RDF AS t WHERE t.RIC = q.RIC) AS TRADES`.
 - **`WHERE`:** `= <> < <= > >=`, `[NOT] LIKE`, `[NOT] BETWEEN`, `IS [NOT] NULL`, `[NOT] IN` over a list or a sub-select, `[NOT] EXISTS (SELECT ...)`, and a comparison with a scalar sub-select, combined with `AND`, `OR`, `NOT` and parentheses.
@@ -193,7 +193,7 @@ The row key is available as the column `_KEY` (often aliased, e.g. `SELECT _KEY 
 
 ## Checking a statement before you run it
 
-Elastic MDS can tell you what it will do with a statement without running it. The SQL analyzer that serves every driver is also reachable over the API gateway as the `sql-analyzer` API, and its `explain` resource answers with the decisions the analyzer takes while it builds the statement's request: the tables it resolved, how it read each `WHERE` term, and the shape of the request it built. Use it when a statement is refused or behaves unexpectedly, or to see whether a `WHERE` term is a key constraint before you rely on it.
+StreamLens can tell you what it will do with a statement without running it. The SQL analyzer that serves every driver is also reachable over the API gateway as the `sql-analyzer` API, and its `explain` resource answers with the decisions the analyzer takes while it builds the statement's request: the tables it resolved, how it read each `WHERE` term, and the shape of the request it built. Use it when a statement is refused or behaves unexpectedly, or to see whether a `WHERE` term is a key constraint before you rely on it.
 
 Send the SQL text as the body of a `POST`, as plain text:
 
@@ -259,7 +259,7 @@ The view is live like any other content: its rows update as the underlying marke
 ## Where to go next
 
 - [JMS Application Development](Develop-JMS.md) - subscribe to the same content and stream it.
-- [Solutions Cookbook](Solutions-Cookbook.md) - solutions built from statements, such as one consolidated quote across feeds.
+- [Finance Solutions Cookbook](Solutions-Cookbook.md) - solutions built from statements, such as one consolidated quote across feeds.
 - [Worked Example: JDBCTestApp](Example-JDBCTestApp.md) - the full command-line query tool, section by section.
 - [Developing with TLS](Develop-TLS.md) - connect over TLS.
 - [Dynamic Data Conventions](Dynamic-Data-Conventions.md) - the field and content model behind the tables you query.

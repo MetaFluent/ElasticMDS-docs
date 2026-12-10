@@ -1,6 +1,6 @@
 # SDKs
 
-Elastic MDS content is the same whichever client library reads it. The SDKs differ in how an application asks for it and how the content arrives.
+StreamLens content is the same whichever client library reads it. The SDKs differ in how an application asks for it and how the content arrives.
 
 **Audience:** developers choosing a client library for an application. No prior MetaFluent knowledge assumed.
 

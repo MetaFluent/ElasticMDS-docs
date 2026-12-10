@@ -1,6 +1,6 @@
 # Access Control
 
-Access control in Elastic MDS answers two questions about every connecting application: **who is it** (authentication) and **what content may it read or change** (entitlements). The two are decided independently - a deployment chooses how clients authenticate and, separately, which access-control service entitles them - and both are **live**, re-evaluated while a client stays connected rather than settled once at login.
+Access control in StreamLens answers two questions about every connecting application: **who is it** (authentication) and **what content may it read or change** (entitlements). The two are decided independently - a deployment chooses how clients authenticate and, separately, which access-control service entitles them - and both are **live**, re-evaluated while a client stays connected rather than settled once at login.
 
 **Audience:** Architect.
 **Prerequisites:** [Architecture: Basics](Architecture-Basics.md)
@@ -26,7 +26,7 @@ Authentication establishes the connection **identity**, and that identity is wha
 
 ## Entitlements (authorization)
 
-Where authentication settles *who* is connected, **entitlements** decide *what content* an identity may access. Elastic MDS treats entitlement as a pluggable **access-control service**: the reference integration is **DACS**, and an alternative access-control system can be integrated behind the same abstraction.
+Where authentication settles *who* is connected, **entitlements** decide *what content* an identity may access. StreamLens treats entitlement as a pluggable **access-control service**. In market data deployments the reference integration is **DACS**; another access-control system can be integrated behind the same abstraction.
 
 Architecturally, each **content adapter** is configured to reach an entitlements service through a common **entitlements service abstraction**. Adapters are bound independently - **not every adapter has to use the same implementation** - so one deployment can govern one source through DACS and another through a different system.
 
@@ -42,7 +42,7 @@ The authorization framework:
 
 ## Transitive entitlement for derived content
 
-Elastic MDS produces **derived content** - values computed from other content, such as a mid price calculated from bid and ask, or a view that joins several tables (see [Architecture: Basics](Architecture-Basics.md)). Access control follows the computation:
+StreamLens produces **derived content** - values computed from other content, such as a mid price calculated from bid and ask, or a view that joins several tables (see [Architecture: Basics](Architecture-Basics.md)). Access control follows the computation:
 
 > **Read access to a piece of derived content requires access to every input it is derived from - transitively.**
 

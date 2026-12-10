@@ -1,6 +1,6 @@
 # Deployment: Without Docker
 
-Elastic MDS is designed to run as container images, but this is not required. For this purpose each deployment is released as an **installation package**: an extracted image with a host launcher script, ready to download, configure, and run.
+StreamLens is designed to run as container images, but this is not required. For this purpose each deployment is released as an **installation package**: an extracted image with a host launcher script, ready to download, configure, and run.
 
 **Audience:** operators who run software natively rather than in containers. It assumes you have read [Deployment: Basics](Deployment-Basics.md) - the deployment model, configuration, and the gateway DNS setup all apply here unchanged.
 
