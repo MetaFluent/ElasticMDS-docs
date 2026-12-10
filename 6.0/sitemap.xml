@@ -28,7 +28,16 @@
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Configuration-Basics/</loc>
       </url>
       <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Configuration-Calendar/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Configuration-Page-Feeds/</loc>
+      </url>
+      <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Configuration-Reference/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Configuration-Socrata/</loc>
       </url>
       <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Configuration-TLS/</loc>
@@ -82,7 +91,13 @@
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Develop-JMS/</loc>
       </url>
       <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Develop-JS/</loc>
+      </url>
+      <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Develop-TLS/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Developing-Applications/</loc>
       </url>
       <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Diagnostic-Cookbook/</loc>
@@ -94,7 +109,40 @@
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Entitlements-Context/</loc>
       </url>
       <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Example-JDBCMetadataApp/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Example-JDBCTestApp/</loc>
+      </url>
+      <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Example-SimpleSubscriber/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Example-Smart-Refresh-Web-Demo/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Example-smart-refresh-demo/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Libraries/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Library-MFDate/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Library-MFFin/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Library-MFGeo/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Library-MFInterpolation/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Library-MFMath/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Function-Library-MFUtil/</loc>
       </url>
       <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Glossary/</loc>
@@ -124,10 +172,19 @@
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/REST-API/</loc>
       </url>
       <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/SDKs/</loc>
+      </url>
+      <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Security-Advanced/</loc>
       </url>
       <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Security-Basics/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Solution-Consolidated-Quote/</loc>
+      </url>
+      <url>
+        <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Solutions-Cookbook/</loc>
       </url>
       <url>
         <loc>https://metafluent.github.io/ElasticMDS-docs/6.0/Whats-New/</loc>
