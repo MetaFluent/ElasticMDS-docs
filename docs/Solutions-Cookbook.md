@@ -1,4 +1,4 @@
-# Solutions Cookbook
+# Finance Solutions Cookbook
 
 Market-data applications have always carried code that is not really about the application: code that normalises two feeds into one shape, computes a mid-price, maintains a curve from a set of instruments, or keeps a shared book current for a team. Elastic MDS does these things from a statement. The statement is declared once, runs centrally, is live, and serves every consumer the same rows.
 

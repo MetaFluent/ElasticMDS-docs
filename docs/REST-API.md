@@ -1,6 +1,6 @@
 # REST API
 
-The REST API is Elastic MDS's **control-plane** interface: it reads operational state and statistics from a running deployment, and controls a few runtime settings. REST is for **monitoring** a deployment and for **building tooling** around it.
+The REST API is StreamLens's **control-plane** interface: it reads operational state and statistics from a running deployment, and controls a few runtime settings. REST is for **monitoring** a deployment and for **building tooling** around it.
 
 For most operators, the **[Dashboard](Dashboard.md)** is the recommended way to watch a deployment - it presents these same signals in a browser, live, with no `curl`. This page is for when you want to query a deployment directly, script a check, or integrate it with your own monitoring.
 

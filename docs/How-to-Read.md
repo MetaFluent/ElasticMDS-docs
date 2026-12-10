@@ -1,30 +1,32 @@
 # How to Read This Guide
 
-**You do not read this guide front to back.** It is organized by topic so you can find things, but almost no one needs all of it. What you read depends on **what you are here to do** - and the routes below are deliberately short. Pick the one that matches your role, follow it in order, and treat everything else as reference you dip into when a specific need arises.
+This guide is organized by topic, so things are easy to find. The routes below are the short way in: each one lists, in order, the pages that matter for one kind of work. Everything else is reference for when a specific need arises.
 
-The sidebar is the full **topic map**. This page is the **role-specific routes** through it. If you are not sure which role fits, start with **New here** and branch out.
+The sidebar is the full **topic map**; this page is the **routes** through it. **New here** is a good first route for any reader.
 
 ---
 
 ## New here / evaluating
 
-You want to see what Elastic MDS is and watch it work, before committing to anything deeper.
+See what Elastic MDS is and watch it work, before committing to anything deeper.
 
 1. [Home](index.md) - what Elastic MDS is, in two minutes.
 2. [Quick Start](Quick-Start.md) - stand up a consolidated deployment with a simulator and watch data flow end to end.
 
-That is the whole first look. Once it clicks, branch into the role below that matches what you will actually do.
+That is the whole first look. The routes below go deeper, one for each kind of work.
 
 ---
 
 ## Application developer
 
-**This is most readers.** You are writing an application that consumes content - prices, chains, whatever your business needs - and you do it through the standard APIs you already know: **JMS, JDBC, and SQL**. There is very little that is MetaFluent-specific to learn; the one concept that matters is the **MarketData context** - how a topic name maps to the content behind it.
+MetaFluent makes it easy for you to build complex applications through the standard APIs you already know: **JMS, JDBC, and SQL**. There is very little that is MetaFluent-specific to learn: the **MarketData context**, which is how a topic name maps to the content behind it, and **views**, which let the infrastructure do work an application would otherwise code for itself.
 
 1. [Quick Start](Quick-Start.md) - run the sample subscriber against a live deployment first, so you have something concrete.
-2. [JMS Application Development](Develop-JMS.md) - the **MarketData context** and the topic model, on top of the plain `javax.jms` API. *(Prefer SQL? [JDBC Application Development](Develop-JDBC.md) gives you the same content through JDBC and a subset of SQL-92.)*
+2. [JMS Application Development](Develop-JMS.md) - subscribe to content and receive every change as it happens: the **MarketData context** and the topic model, on top of the plain `javax.jms` API.
 3. [Worked Example: SimpleSubscriber](Example-SimpleSubscriber.md) - a complete subscriber, walked through section by section.
 4. [Dynamic Data Conventions](Dynamic-Data-Conventions.md) - how images, updates, and status messages arrive, and how to read them.
+5. [JDBC Application Development](Develop-JDBC.md) - query the same content with SQL, and define **views** that join, filter and compute over it. Also, JDBC and JMS can work together: a view defined once over JDBC is content like any other, and every application can subscribe to it over JMS. The business logic lives in the infrastructure, where it runs once and serves every consumer.
+6. [Finance Solutions Cookbook](Solutions-Cookbook.md) - explore more advanced solutions, where work an application would otherwise code for itself is done by a statement.
 
 *Optional:* [Entitlements Context](Entitlements-Context.md) - only if your application must enforce access control on behalf of its own users. Most applications never need it.
 
@@ -32,7 +34,7 @@ That is the whole first look. Once it clicks, branch into the role below that ma
 
 ## Operator
 
-You bring a deployment up and keep it healthy.
+MetaFluent gives you a centralized, fine-grained view of the entire deployment.
 
 1. [Quick Start](Quick-Start.md) - the shortest path to a running system.
 2. [Deployment: Basics](Deployment-Basics.md) - deployment projects, base images, and bringing a deployment up. *(Running natively instead of in Docker? [Deployment: Without Docker](Deployment-Without-Docker.md).)*
@@ -48,7 +50,7 @@ The [REST API](REST-API.md) is the **control and management interface** behind t
 
 ## Architect
 
-You decide the topology, how resilient it must be, how it is networked, and how it is secured.
+MetaFluent gives you one set of services to deploy at any scale, from a single image to an elastic, resilient cluster.
 
 1. [Architecture: Basics](Architecture-Basics.md) - the core model: services, adapters, projectors, the control plane, and the component-state lifecycle.
 2. [Architecture: Advanced](Architecture-Advanced.md) - the deployment topologies, active/standby, auto-scaling, slow-consumer protection, and topology-based isolation.

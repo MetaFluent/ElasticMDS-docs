@@ -1,6 +1,6 @@
 # Developing with TLS
 
-When an Elastic MDS deployment serves TLS, your application connects to it the same way as before, with one setting that says "use TLS". This page covers that setting for JMS, JDBC and browser clients, how trust and client certificates are configured, and what to do about the errors you may meet. The deployment side is in [Deployment: TLS](Deployment-TLS.md).
+When a StreamLens deployment serves TLS, your application connects to it the same way as before, with one setting that says "use TLS". This page covers that setting for JMS, JDBC and browser clients, how trust and client certificates are configured, and what to do about the errors you may meet. The deployment side is in [Deployment: TLS](Deployment-TLS.md).
 
 **Audience:** Java developers, and browser-application developers. No prior TLS configuration knowledge assumed.
 

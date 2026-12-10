@@ -1,4 +1,4 @@
-# Solutions Cookbook: One Consolidated Quote Across Feeds
+# Finance Solutions Cookbook: One Consolidated Quote Across Feeds
 
 **Audience:** developers and analysts reading quotes from more than one feed.
 **Prerequisites:** a deployment with two or more quote feeds, and a client from one of the developer guides.
@@ -56,5 +56,5 @@ A view makes a result shared content that every consumer reads by name. A view c
 
 ## Where to go next
 
-- [Solutions Cookbook](Solutions-Cookbook.md) - the other solutions, and the content model behind them.
+- [Finance Solutions Cookbook](Solutions-Cookbook.md) - the other solutions, and the content model behind them.
 - [The SQL you can use](Develop-JDBC.md#the-sql-you-can-use) - everything a statement may contain.

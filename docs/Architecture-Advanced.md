@@ -8,7 +8,7 @@ Advanced topics for architects and operators, beyond the [Architecture: Basics](
 
 ## Resilience: three layers
 
-Elastic MDS keeps a deployment available through three complementary mechanisms, coarsest to finest. They are independent, and a deployment combines the ones it needs:
+StreamLens keeps a deployment available through three complementary mechanisms, coarsest to finest. They are independent, and a deployment combines the ones it needs:
 
 - **Automatic restart.** The deployment substrate - Docker, Kubernetes, or a conventional service manager such as `systemd` - restarts a service that fails, and the other services tolerate a peer's brief absence and reconnect when it returns. Every deployment gets this baseline.
 - **Active/standby.** The services that must not blink can run as hot standby pairs that take over in seconds (below).
@@ -44,7 +44,7 @@ curl -s "http://mf-api-gateway:9090/api/application-state/v1/*/name,role,state"
 
 ## Auto-scaling
 
-Elastic MDS scales its compute tier by adding and removing whole **projectors** - the containers that host content adapters and serve query targets. Rather than resizing a running process, the platform grows capacity by launching more projectors and shrinks it by retiring ones no longer needed; a **container manager** handles starting and stopping them on the underlying infrastructure.
+StreamLens scales its compute tier by adding and removing whole **projectors** - the containers that host content adapters and serve query targets. Rather than resizing a running process, the platform grows capacity by launching more projectors and shrinks it by retiring ones no longer needed; a **container manager** handles starting and stopping them on the underlying infrastructure.
 
 Scaling follows sustained load against each projector's capacity: when utilization stays above a high-water level, another projector is provisioned and new work is routed to it; when it stays comfortably below a low-water level, a projector is drained of its work and retired. The response is **damped** - brief spikes and dips do not trigger action, so capacity tracks the trend, not the noise.
 
@@ -56,7 +56,7 @@ The container manager has a different implementation per environment: a Docker-b
 
 ## Deployment topologies
 
-Elastic MDS runs the **same set of services** in every deployment. What changes is how those services are *packaged* into containers - from all-in-one to one-per-service - and how much redundancy and elasticity they carry. These are six representative topologies, ordered by increasing complexity; each is the identical service catalog arranged differently.
+StreamLens runs the **same set of services** in every deployment. What changes is how those services are *packaged* into containers - from all-in-one to one-per-service - and how much redundancy and elasticity they carry. These are six representative topologies, ordered by increasing complexity; each is the identical service catalog arranged differently.
 
 ### Consolidated
 
@@ -119,11 +119,11 @@ Choosing a topology is covered in [Deployment: Basics](Deployment-Basics.md); ho
 
 A single distribution server fans the same updates out to many independent consumer connections. If one consumer - its application, its network, or a downstream system - cannot keep pace with the update rate it subscribed to, unread data backs up on the server for that connection. Left unmanaged, that backlog consumes shared resources and can degrade delivery for **other** consumers on the same server, including ones handling the very same data comfortably. Ultimately, a slow consumer risks being disconnected.
 
-Elastic MDS protects against this automatically, through two complementary mechanisms: it **scales delivery** for a consumer that is starting to fall behind and, where configured, **conflates** that consumer's streams. Both mechanisms engage and disengage automatically based on configured policies, with no application code change.
+StreamLens protects against this automatically, through two complementary mechanisms: it **scales delivery** for a consumer that is starting to fall behind and, where configured, **conflates** that consumer's streams. Both mechanisms engage and disengage automatically based on configured policies, with no application code change.
 
 ### Automatic delivery scaling
 
-Delivery scaling starts the moment an application connects. When a query first runs, every stream in its result is delivered an initial image before live updates begin. Together those images are a burst far heavier than the steady update flow that follows - heavy on both I/O and the CPU that builds and encodes them - and they arrive while the runtime is still warming up. The set of streams in a result is delivered over one or more shards, each a separate connection carrying the streams for a share of the result's rows; to absorb that opening burst, Elastic MDS starts the result on more shards than steady state needs, spreading the load across them so it lands quickly. As the initial images finish and the runtime warms up - both easing the load - the result consolidates onto fewer shards for the ongoing updates.
+Delivery scaling starts the moment an application connects. When a query first runs, every stream in its result is delivered an initial image before live updates begin. Together those images are a burst far heavier than the steady update flow that follows - heavy on both I/O and the CPU that builds and encodes them - and they arrive while the runtime is still warming up. The set of streams in a result is delivered over one or more shards, each a separate connection carrying the streams for a share of the result's rows; to absorb that opening burst, StreamLens starts the result on more shards than steady state needs, spreading the load across them so it lands quickly. As the initial images finish and the runtime warms up - both easing the load - the result consolidates onto fewer shards for the ongoing updates.
 
 Delivery scaling then keeps applying as update load rises and falls through the day. Orchestration continuously watches how well each consumer connection is keeping up. A new or recently active connection is treated cautiously - assumed potentially slow until it proves sustained fast performance - because it is safer to be briefly careful with a fast consumer than to miss a slow one. As a connection approaches its policy-defined capacity ceiling, orchestration spreads the result across an additional shard, so each connection carries fewer streams and none is asked to carry more than it can absorb. When the rate eases and the connection is comfortably keeping up again, the result consolidates back onto fewer shards.
 
@@ -133,7 +133,7 @@ Delivery scaling is **on by default** - a deployment gets it simply by running, 
 
 ### Conflation
 
-If a connection still cannot sustain the offered rate even once delivery has scaled - or an operator would rather bound the volume delivered to a consumer than add connections for it - Elastic MDS **conflates** that consumer's streams. Multiple pending updates to the same row collapse into the latest value, so the consumer always receives current data and never builds a backlog, at the cost of not seeing every intermediate change along the way. Conflation is applied through **conflation rules** that an operator configures for particular users, applications, or queries. When a consumer connects, the matching rule is assigned to its session; a consumer that no rule matches is not conflated. Each application is continuously assessed for its capacity to process images and updates, and these assessments determine if and when conflation engages for that application: it engages when the traffic offered to the application rises toward the capacity it has shown, and disengages when the traffic falls back within it. The rule's thresholds set the points on that capacity at which each happens. Configuring rules is covered in [Configuration Cookbook: Slow Consumer Protection](Cookbook-Configure-Slow-Consumer-Protection.md). An application can also shape its own subscription through a selector `WHERE` clause: a clause on a timer conflates the stream, and any other clause filters it, delivering only the updates that make the condition true. Either kind takes the place of any rule for that subscription ([JMS Application Development](Develop-JMS.md#selectors)).
+If a connection still cannot sustain the offered rate even once delivery has scaled - or an operator would rather bound the volume delivered to a consumer than add connections for it - StreamLens **conflates** that consumer's streams. Multiple pending updates to the same row collapse into the latest value, so the consumer always receives current data and never builds a backlog, at the cost of not seeing every intermediate change along the way. Conflation is applied through **conflation rules** that an operator configures for particular users, applications, or queries. When a consumer connects, the matching rule is assigned to its session; a consumer that no rule matches is not conflated. Each application is continuously assessed for its capacity to process images and updates, and these assessments determine if and when conflation engages for that application: it engages when the traffic offered to the application rises toward the capacity it has shown, and disengages when the traffic falls back within it. The rule's thresholds set the points on that capacity at which each happens. Configuring rules is covered in [Configuration Cookbook: Slow Consumer Protection](Cookbook-Configure-Slow-Consumer-Protection.md). An application can also shape its own subscription through a selector `WHERE` clause: a clause on a timer conflates the stream, and any other clause filters it, delivering only the updates that make the condition true. Either kind takes the place of any rule for that subscription ([JMS Application Development](Develop-JMS.md#selectors)).
 
 ### How they work together
 
@@ -145,7 +145,7 @@ The result: one deployment serves demanding low-latency consumers and slower one
 
 ## Isolating access by deployment topology
 
-Orchestration in Elastic MDS is **network-aware**. Every content request carries the network identity of the client that made it, and orchestration only assigns that request to a tier the client can actually reach. It never routes content to a resource on a network the client has no path to - instead it delivers everything the client needs, whether sourced directly or derived through computation, out through whatever tier *is* reachable to them.
+Orchestration in StreamLens is **network-aware**. Every content request carries the network identity of the client that made it, and orchestration only assigns that request to a tier the client can actually reach. It never routes content to a resource on a network the client has no path to - instead it delivers everything the client needs, whether sourced directly or derived through computation, out through whatever tier *is* reachable to them.
 
 That single behavior turns ordinary network segmentation - which large enterprises do anyway - into a tool for both **isolation** and **cost attribution**.
 

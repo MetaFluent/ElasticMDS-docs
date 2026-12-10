@@ -1,6 +1,6 @@
 # JavaScript Application Development
 
-Elastic MDS content is also reachable from **JavaScript and TypeScript**: connect, run a `SELECT`, and read the result through a promise and an async-iterable - no callbacks, no MetaFluent protocol internals. It is the same content the [JDBC Application Development](Develop-JDBC.md) guide queries with SQL over a `ResultSet`; this guide queries it with the same SQL, over `connect()`/`.query()`/`for await`.
+StreamLens content is also reachable from **JavaScript and TypeScript**: connect, run a `SELECT`, and read the result through a promise and an async-iterable - no callbacks, no MetaFluent protocol internals. It is the same content the [JDBC Application Development](Develop-JDBC.md) guide queries with SQL over a `ResultSet`; this guide queries it with the same SQL, over `connect()`/`.query()`/`for await`.
 
 **Audience:** JavaScript and TypeScript developers. No prior MetaFluent knowledge assumed.
 

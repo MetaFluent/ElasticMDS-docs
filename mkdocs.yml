@@ -56,16 +56,17 @@ validation:
 # The navigation below is maintained by hand: every page in docs/ is listed here, in reading order.
 nav:
   - "Home": index.md
-  - "Getting Started":
-      - "How to Read This Guide": How-to-Read.md
-      - "Quick Start": Quick-Start.md
-      - "What's New in Elastic MDS": Whats-New.md
-  - "Deployment Cookbook":
-      - "Static MDS": Cookbook-Deploy-Static-MDS.md
-      - "Fine-Grained": Cookbook-Deploy-Fine-Grained.md
-      - "Static MDS with Compute": Cookbook-Deploy-Static-Compute.md
-      - "Scalable MDS": Cookbook-Deploy-Scalable.md
-      - "Demo": Cookbook-Deploy-Demo.md
+  - "Elastic MDS":
+      - "Getting Started":
+          - "How to Read This Guide": How-to-Read.md
+          - "Quick Start": Quick-Start.md
+          - "What's New in Elastic MDS": Whats-New.md
+      - "Deployment Cookbook":
+          - "Static MDS": Cookbook-Deploy-Static-MDS.md
+          - "Fine-Grained": Cookbook-Deploy-Fine-Grained.md
+          - "Static MDS with Compute": Cookbook-Deploy-Static-Compute.md
+          - "Scalable MDS": Cookbook-Deploy-Scalable.md
+          - "Demo": Cookbook-Deploy-Demo.md
   - "Concepts":
       - "Architecture: Basics": Architecture-Basics.md
       - "Access Control": Access-Control.md
@@ -129,10 +130,10 @@ nav:
           - "Finance Functions (MFFin)": Function-Library-MFFin.md
           - "Geographic Functions (MFGeo)": Function-Library-MFGeo.md
           - "Curve Interpolation Functions (MFInterpolation)": Function-Library-MFInterpolation.md
+      - "Finance Solutions Cookbook":
+          - "Overview": Solutions-Cookbook.md
+          - "One Consolidated Quote Across Feeds": Solution-Consolidated-Quote.md
       - "Security":
           - "TLS": Develop-TLS.md
-  - "Solutions Cookbook":
-      - "Overview": Solutions-Cookbook.md
-      - "One Consolidated Quote Across Feeds": Solution-Consolidated-Quote.md
   - "Reference":
       - "Log Message Reference": Log-Message-Reference.md

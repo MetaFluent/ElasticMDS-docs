@@ -1,6 +1,6 @@
 # Configuration Cookbook: Slow Consumer Protection
 
-Elastic MDS protects a slow consumer in two ways: it automatically adapts connection resources to a consumer's needs and, if so configured, will conflate updates to protect the consumer from I/O overflows. Delivery scaling is on by default; conflation applies only to the consumers you assign a rule to. This page covers configuring both.
+StreamLens protects a slow consumer in two ways: it automatically adapts connection resources to a consumer's needs and, if so configured, will conflate updates to protect the consumer from I/O overflows. Delivery scaling is on by default; conflation applies only to the consumers you assign a rule to. This page covers configuring both.
 
 For the concepts behind these two mechanisms, see [Slow-consumer protection: delivery scaling and conflation](Architecture-Advanced.md#slow-consumer-protection-delivery-scaling-and-conflation).
 
@@ -282,7 +282,7 @@ Copy this file, or individual entries from `rules.json.txt`, into `deployment-co
 
 **Result policies.** List the policies loaded for each protocol through the `pushResultPolicies` and `refreshResultPolicies` resources, and the assignments through `resultPolicyAssignments`.
 
-**Delivery scaling.** Ask orchestration how many shards are currently serving each result - more than one means Elastic MDS has scaled that consumer's delivery:
+**Delivery scaling.** Ask orchestration how many shards are currently serving each result - more than one means StreamLens has scaled that consumer's delivery:
 
 ```
 curl -s "http://mf-api-gateway:9090/api/orchestration/v1/sessions/*/statements/*/results/*/shards/*/shardID"

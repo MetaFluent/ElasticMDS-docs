@@ -2,7 +2,7 @@
 
 This guide takes you from nothing to a **running Elastic MDS system streaming simulated market data**, on a single machine, in about 20 minutes. You will start the system, confirm it is healthy, and watch a stream of simulated data arrive at a subscribing client.
 
-Elastic MDS is a set of cooperating services. This guide runs them together on one machine using Docker Compose, because that is the quickest way to get going - but the services are not tied to Compose, or to any one machine (more on that below).
+Elastic MDS is a set of cooperating services, and there are two ways to run them: natively from **installation packages**, or as **containers**. The commands in this guide use Docker Compose, a convenient way to try out a complete setup on a single machine; each step that differs has an **Installation packages** note saying what to do instead. Either way, the services are not tied to one machine (more on that below).
 
 > **What this is - and what it isn't.** By default, this Quick Start brings up the same services, in the same shape, that a real Elastic MDS deployment runs - just on a single host, fed by a simulator instead of a live market-data feed. The simulator is the one throwaway piece; swap in a real ETA feed and what you built here keeps running. From there you grow out, not start over - more projectors, more hosts, redundancy - see [Fine-Grained](Cookbook-Deploy-Fine-Grained.md), [Scalable MDS](Cookbook-Deploy-Scalable.md), or **[Deployment: Basics](Deployment-Basics.md)** for the full picture. (Took the [Demo](Cookbook-Deploy-Demo.md) path in Step 3 instead? That one is the pure evaluation peek - a single all-in-one image, not the deployment shape.)
 
@@ -17,13 +17,15 @@ You need four things. The first two are generic; follow the linked instructions 
 | # | Requirement | How to get it |
 |---|-------------|---------------|
 | 1 | **A Linux host** with a shell. | Any modern Linux distribution. (macOS or Windows with Docker Desktop also work; the commands are the same, but this guide assumes Linux.) |
-| 2 | **Docker Engine + the Docker Compose plugin.** | Follow Docker's official install guide: <https://docs.docker.com/engine/install/>. Then verify: `docker --version` and `docker compose version` should both print a version. |
+| 2 | **A way to run the services.** | One of the two: <br>**Installation packages** - a JDK on the host, with `JAVA_HOME` set. See [Deployment: Without Docker](Deployment-Without-Docker.md#run-it). <br>**Containers** - Docker Engine with the Compose plugin, a convenient way to try out a deployment setup on a single machine. Follow Docker's official install guide: <https://docs.docker.com/engine/install/>. Then verify: `docker --version` and `docker compose version` should both print a version. |
 | 3 | **A GitHub account with access to your MetaFluent organization.** | MetaFluent provides your team a private GitHub organization, `MetaFluent-Dist-NN`, holding the deployment projects, SDKs, installation packages, and container images (`NN` is the number you are given when your access is set up). Sign in with your own GitHub account (sign up at <https://github.com/join> if you do not have one) and accept the invitation emailed to you. Access to the images follows automatically. See [Deployment: Basics](Deployment-Basics.md#your-metafluent-github-organization). |
 | 4 | **A GitHub Personal Access Token (PAT)** with the `read:packages` scope. | Create a classic PAT: <https://github.com/settings/tokens>. Tick **`read:packages`**. Copy the token somewhere safe - you cannot view it again. |
 
 ---
 
 ## Step 1 - Log in to the image registry
+
+**Installation packages:** skip this step. The packages are downloaded from the appropriate release page, not pulled from the registry.
 
 Elastic MDS images are published to the GitHub Container Registry, `ghcr.io`. Authenticate Docker to it once, using the PAT from requirement 4:
 
@@ -61,9 +63,13 @@ Which path fits depends on where you are coming from:
 - **Upgrading from an existing MetaFluent product, or already a MetaFluent user?** Follow [Static MDS](Cookbook-Deploy-Static-MDS.md#docker-static-mds)'s Docker section, then add the simulator from its [Use a simulator](Cookbook-Deploy-Static-MDS.md#use-a-simulator) section, so there is data to watch in Step 6. Save that compose file into a working directory, stay there, and continue at Step 4. This is the default path, and the rest of this guide follows it.
 - **New to MetaFluent and comfortable with Docker?** Follow the [Demo](Cookbook-Deploy-Demo.md#docker-demo) Docker section instead, then pick back up at Step 4 - the rest of this guide works either way, with the differences called out as you go.
 
+**Installation packages:** follow the *Conventional* section of the same cookbook page instead - [Conventional Static MDS](Cookbook-Deploy-Static-MDS.md#conventional-static-mds), adding the simulator from [Use a simulator](Cookbook-Deploy-Static-MDS.md#use-a-simulator), or [Conventional Demo](Cookbook-Deploy-Demo.md#conventional-demo). Those steps download, unpack and start each package, so continue at Step 5.
+
 ---
 
 ## Step 4 - Start the system
+
+**Installation packages:** nothing to do here - each package was started with `./run` in Step 3.
 
 Compose needs to know which host user account owns the files the containers write. Set that, then bring everything up:
 
@@ -103,7 +109,7 @@ The gateway shows `role: n/a` - it has no active/standby role, so that is normal
 
 You are looking for `state: FULLY_OPERATIONAL` on every component, including the `mf-eta-simulator`. If you see that, your Elastic MDS is up. (Drop the `/name,role,state,info` suffix to see the full detail for each component - host, image, memory and CPU stats, and its state history.)
 
-> If the command returns nothing or connection-refused, give it another few seconds (the first startup does the most work), then retry. Persistent failures usually trace back to Step 1 (image access) - check the container logs with `docker compose logs`.
+> If the command returns nothing or connection-refused, give it another few seconds (the first startup does the most work), then retry. Persistent failures usually trace back to Step 1 (image access) - check the container logs with `docker compose logs`. With installation packages, read each package's `app/logs/`.
 
 ---
 
@@ -138,6 +144,14 @@ For a completely clean slate before a fresh run, also clear the working director
 ```
 rm -rf logs/* data/*
 ```
+
+**Installation packages:** `./run` records each background process id in a `.pid` file under `app/logs/`. From each package's install directory:
+
+```
+kill $(cat app/logs/*.pid)
+```
+
+A package started with `./run --foreground` stops with `Ctrl+C` in its terminal.
 
 ---
 

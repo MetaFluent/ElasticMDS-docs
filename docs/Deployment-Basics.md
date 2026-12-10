@@ -1,6 +1,6 @@
 # Deployment: Basics
 
-The [Quick Start](Quick-Start.md) brought a whole system up with a couple of copy-paste commands. This page explains what was actually underneath that - what an Elastic MDS deployment is made of, and how you build and configure one for your own environment.
+The [Quick Start](Quick-Start.md) brought a whole system up with a couple of copy-paste commands. This page explains what was actually underneath that - what a StreamLens deployment is made of, and how you build and configure one for your own environment.
 
 **Audience:** operators standing up a deployment (and architects who want the model). This page covers the deployment model and how you bring up and operate a deployment; production-grade topologies, networking modes, and scaling are covered in [Deployment: Advanced](Deployment-Advanced.md).
 
@@ -147,7 +147,7 @@ You would bake when you want an immutable, portable artifact - for example to pr
 
 ## Running without Docker
 
-You are not required to run Elastic MDS under Docker. A base image is just a filesystem plus a startup script, so it can be installed and run as a conventional, native application - and packaged (for example as an RPM) for a Docker-free environment. If that is how your organisation operates, see **[Deployment: Without Docker](Deployment-Without-Docker.md)**.
+You are not required to run StreamLens under Docker. A base image is just a filesystem plus a startup script, so it can be installed and run as a conventional, native application - and packaged (for example as an RPM) for a Docker-free environment. If that is how your organisation operates, see **[Deployment: Without Docker](Deployment-Without-Docker.md)**.
 
 ---
 

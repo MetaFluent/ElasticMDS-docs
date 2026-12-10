@@ -142,4 +142,4 @@ Every security event - a login, a token created or switched off or expired, a *d
 - [Security: Basics](Security-Basics.md) - the operational surfaces this explains.
 - [Configuration: Advanced](Configuration-Advanced.md) - provisioning tokens and single sign-on.
 - [API Token Administration](API-Token-Administration.md) - the operator task flow for issuing and managing tokens.
-- [Access Control](Access-Control.md) - the client (market-data) side of access control, a separate world from this REST/management plane.
+- [Access Control](Access-Control.md) - the client (content) side of access control, a separate world from this REST/management plane.

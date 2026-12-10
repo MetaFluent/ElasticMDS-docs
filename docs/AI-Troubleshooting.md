@@ -1,6 +1,6 @@
 # AI-Assisted Troubleshooting
 
-> **Preview - under active development.** This capability is not yet generally available. It is described here to show where operations with Elastic MDS is heading; the examples below are illustrative.
+> **Preview - under active development.** This capability is not yet generally available. It is described here to show where operations with StreamLens is heading; the examples below are illustrative.
 
 Everything on the [Operations: Troubleshooting & FAQ](Operations-Troubleshooting.md), [Operations: Monitoring & Diagnostics](Operations-Monitoring.md), and [Operations: Logging](Operations-Logging.md) pages, an experienced engineer can do by hand over REST. AI-assisted troubleshooting puts that expertise behind a conversation: you describe the symptom, and an assistant runs the probes, gathers the evidence, and explains what it found - in plain language.
 

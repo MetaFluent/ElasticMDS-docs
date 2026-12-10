@@ -1,6 +1,6 @@
 # Architecture: TLS
 
-Elastic MDS can encrypt and authenticate every connection it makes: the ones your applications open, the ones browsers open, and the ones the nodes open to each other. You choose, connection by connection, when to turn TLS on. This page describes what can use TLS, the three modes a listener can run in, how mutual TLS fits in, and how clients are steered to endpoints that serve TLS. The practical steps are in [Deployment: TLS](Deployment-TLS.md), the settings in [Configuration: TLS](Configuration-TLS.md), and the client side in [Developing with TLS](Develop-TLS.md).
+StreamLens can encrypt and authenticate every connection it makes: the ones your applications open, the ones browsers open, and the ones the nodes open to each other. You choose, connection by connection, when to turn TLS on. This page describes what can use TLS, the three modes a listener can run in, how mutual TLS fits in, and how clients are steered to endpoints that serve TLS. The practical steps are in [Deployment: TLS](Deployment-TLS.md), the settings in [Configuration: TLS](Configuration-TLS.md), and the client side in [Developing with TLS](Develop-TLS.md).
 
 **Audience:** Architect, Operator.
 
@@ -8,7 +8,7 @@ Elastic MDS can encrypt and authenticate every connection it makes: the ones you
 
 ## The security standard
 
-TLS in Elastic MDS follows current practice for a security-conscious client, and the same rules apply to every connection:
+TLS in StreamLens follows current practice for a security-conscious client, and the same rules apply to every connection:
 
 - **TLS or an error.** A connection that requires TLS gets TLS, or stops with an error that says why. Plaintext is never used as a fallback.
 - **Peers are verified.** The certificate chain and the host name are always checked. Verification is built in to every TLS connection.

@@ -1,6 +1,6 @@
 # Security: Basics
 
-Elastic MDS's security is best understood as a set of distinct **surfaces**, each secured on its own terms. This page covers the **operational** surfaces - administrative / REST access, cluster-internal traffic, transport, and deployment secrets. How applications prove who they are and what content they may see - client authentication and entitlements - is covered separately in **[Access Control](Access-Control.md)**. The mechanisms behind these surfaces - how personal tokens work, the machine-to-machine channel, and single sign-on - are in **[Security: Advanced](Security-Advanced.md)**.
+StreamLens's security is best understood as a set of distinct **surfaces**, each secured on its own terms. This page covers the **operational** surfaces - administrative / REST access, cluster-internal traffic, transport, and deployment secrets. How applications prove who they are and what content they may see - client authentication and entitlements - is covered separately in **[Access Control](Access-Control.md)**. The mechanisms behind these surfaces - how personal tokens work, the machine-to-machine channel, and single sign-on - are in **[Security: Advanced](Security-Advanced.md)**.
 
 **Audience:** Architect, Operator.
 
@@ -8,7 +8,7 @@ Elastic MDS's security is best understood as a set of distinct **surfaces**, eac
 
 ## Administrative and REST access
 
-The REST **control plane** - the gateway surface that reads state and statistics and controls runtime settings (see [REST API](REST-API.md)) - is authenticated with **API tokens**. This is the management plane; client access to market data is governed by client authentication and entitlements (see [Access Control](Access-Control.md)).
+The REST **control plane** - the gateway surface that reads state and statistics and controls runtime settings (see [REST API](REST-API.md)) - is authenticated with **API tokens**. This is the management plane; client access to content is governed by client authentication and entitlements (see [Access Control](Access-Control.md)).
 
 **Using a token.** A caller presents its token as a bearer credential on each REST call, and the gateway validates it before serving the request; every endpoint requires one:
 
@@ -59,7 +59,7 @@ A site that manages its own secrets can place its own value at the same path ins
 
 ## Transport security
 
-Elastic MDS can encrypt and authenticate every connection it serves or makes: client APIs (JMS, JDBC), browser clients over secure WebSockets, the connections between nodes, the API gateway's two doors and the single sign-on doorway. TLS is off by default and you turn it on connection by connection, with an **offered** mode that lets plaintext and TLS clients share a port while you migrate. Certificates and host names are always verified. See **[Architecture: TLS](Architecture-TLS.md)** for the model, **[Deployment: TLS](Deployment-TLS.md)** to set it up, and **[Configuration: TLS](Configuration-TLS.md)** for the settings.
+StreamLens can encrypt and authenticate every connection it serves or makes: client APIs (JMS, JDBC), browser clients over secure WebSockets, the connections between nodes, the API gateway's two doors and the single sign-on doorway. TLS is off by default and you turn it on connection by connection, with an **offered** mode that lets plaintext and TLS clients share a port while you migrate. Certificates and host names are always verified. See **[Architecture: TLS](Architecture-TLS.md)** for the model, **[Deployment: TLS](Deployment-TLS.md)** to set it up, and **[Configuration: TLS](Configuration-TLS.md)** for the settings.
 
 ---
 

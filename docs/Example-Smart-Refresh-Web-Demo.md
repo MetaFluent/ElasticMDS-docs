@@ -11,7 +11,7 @@ some argument-handling and DOM-plumbing details elided as `// ...`; the complete
 SDK at `examples/web/src/main.ts`, `examples/web/src/table.ts`, and `examples/web/src/rate.ts`,
 with `examples/web/index.html` as its page shell.
 
-**Audience:** developers building a client-side web app on Elastic MDS, who have read
+**Audience:** developers building a client-side web app on StreamLens, who have read
 [JavaScript Application Development](Develop-JS.md).
 
 ---
