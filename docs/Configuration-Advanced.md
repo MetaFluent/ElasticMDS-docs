@@ -219,10 +219,10 @@ curl -s "http://mf-api-gateway:9090/api/config/v1/*/fullProperties?bundleName=.*
 
 The `default` vs `actual` pairing is the point: it tells you what each property resolved to and, at a glance, which ones differ from their shipped value.
 
-**Narrow by component.** `bundleName` is a regex, so you can focus on one area:
+**Narrow by component.** Give `bundleName` a component's full name to see that component alone. `.*` returns every component:
 
 ```
-curl -s "http://mf-api-gateway:9090/api/config/v1/*/fullProperties?bundleName=com.metafluent.blueprint.rtc.session.*"
+curl -s "http://mf-api-gateway:9090/api/config/v1/*/fullProperties?bundleName=com.metafluent.blueprint.rtc.session.server.tcpip"
 ```
 
 **Narrow by container.** On a multi-container deployment, select one container's configuration with the `image=` predicate:

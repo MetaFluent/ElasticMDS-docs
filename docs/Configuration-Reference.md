@@ -135,7 +135,7 @@ This is the same content each component writes to its startup **full report** on
 | `default` | The value shipped for this version - the reference value. |
 | `actual` | What it resolved to in this deployment: the default, unless an override changed it (see [how values are assembled](Configuration-Advanced.md#how-a-deployments-configuration-is-assembled)). |
 
-To scope the dump - by component with the `bundleName` regex, or to a single container with the `image=` predicate - see [inspecting the configuration in depth](Configuration-Advanced.md#inspecting-the-effective-configuration-in-depth).
+To scope the dump - by component with its full `bundleName`, or to a single container with the `image=` predicate - see [inspecting the configuration in depth](Configuration-Advanced.md#inspecting-the-effective-configuration-in-depth).
 
 ---
 
