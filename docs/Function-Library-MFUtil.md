@@ -35,13 +35,17 @@ Put a timer inside `UPDATED` to make it a condition: `MFUtil.UPDATED(MFUtil.TIME
 
 `FORMAT` formats numbers and dates. Text is not formatted, even text that reads as a date: give `FORMAT` a DATE, for example the result of `MFDate.ADD_DAYS`.
 
-A pattern that is not valid is refused when the statement is analyzed. For a column, the pattern is checked against the column's own type when its first value arrives: a pattern that does not suit that type gives NULL.
+A statement is checked when it is analyzed, and a mistake is refused then with a message that names the function, the argument, the column and the column's type:
+
+- a pattern that is not valid;
+- a column of the wrong type: `ROUND` takes a number; `FORMAT` takes a number or a DATE;
+- a pattern that does not suit the column's type, such as a date pattern for a DECIMAL column.
 
 ---
 
 ## Results that are NULL
 
-When an input is NULL the result is NULL: for `ROUND` a blank number, for `FORMAT` empty text. A value that is not a number, or for `FORMAT` not a number or a DATE, also gives NULL.
+When an input is NULL the result is NULL: for `ROUND` a blank number, for `FORMAT` empty text. Where a column's type is known only when its values arrive, a value that is not a number, or for `FORMAT` not a number or a DATE, also gives NULL.
 
 ---
 
