@@ -12,7 +12,7 @@ Call a function by library and function name, as any [function library](Function
 
 | Function | Result | Meaning |
 |---|---|---|
-| `MFMath.AVG(x1, ..., xn)` | DECIMAL | The average of its numeric inputs. It recomputes when any input updates. |
+| `MFMath.AVG(x1, ..., xn)` | DECIMAL | The average of its numeric inputs. It recomputes when any input updates. The average of decimals is exact: see [Precision](#precision). |
 | `MFMath.MAX(x1, ..., xn)` | DECIMAL | The largest of the current values of its inputs, with one input or more. The values are compared exactly, and the result is the winning input as it is, at its own number of decimal places. Of equal inputs, the first (leftmost) is the result. |
 | `MFMath.MIN(x1, ..., xn)` | DECIMAL | The smallest of the current values of its inputs, by the same rules as `MAX`. |
 | `MFMath.WMA(value, weight, length [, precision])` | DECIMAL | A weighted moving average: the sum of weight times value over the last `length` updates, divided by the sum of the weights. |
@@ -28,6 +28,18 @@ The inputs of `AVG`, `MAX`, `MIN` and `WMA` are columns, constants or other expr
 - Every argument of `RAND` is a constant. `low` and `high` are numbers with `low` not greater than `high`; `places` is a whole number from 0 to 19; `period` is a positive whole number of at least one millisecond in `unit`; `unit` is text such as `'MILLISECONDS'` or `'SECONDS'`.
 - A statement with arguments outside these rules fails when it is submitted, with a message that names the function and the argument.
 - Arithmetic operators work over a function's result: `MFMath.AVG(BID, ASK) * 2`.
+
+---
+
+## Precision
+
+`AVG` and `WMA` calculate in decimal when their inputs are decimals or whole numbers:
+
+- `AVG` gives six more decimal places than its most precise input, up to 19, the same as the `/` operator. The average of 10.01 and 10.00 is 10.00500000. Use [`MFUtil.ROUND`](Function-Library-MFUtil.md) for fewer places.
+- `WMA` rounds its result once, to `precision`.
+- Both round a half to the even neighbour: 0.005 at two places is 0.00, and 0.015 is 0.02.
+
+When an input is a DOUBLE or a FLOAT, the calculation is in floating point.
 
 ---
 
