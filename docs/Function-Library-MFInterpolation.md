@@ -52,6 +52,7 @@ Each date moves on at midnight in the server's time zone.
 - `x` and `y` are columns of the table in the `FROM` clause: not a column of a joined table, and not another function.
 - `WHERE` chooses the points: `WHERE c.Symbol IN ('A', 'B') AND c.YIELD > 0` interpolates over those rows. `WHERE` does not call interpolation functions.
 - `ORDER BY`, `GROUP BY`, `DISTINCT` and a limit are not part of an interpolation statement.
+- A statement that reads the rows an interpolation generates must select them; to count, group or otherwise aggregate those rows, query a view of the interpolation.
 - `X_INDEX` and `X_DATE` name the alias of the `POLYNOMIAL` column, and the order of the select items is free. They take the alias, not a column of the table.
 - `options` is a text constant. `Precision=N` sets the decimal places, a whole number from 0 to 19.
 
