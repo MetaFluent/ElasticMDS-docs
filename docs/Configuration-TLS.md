@@ -100,13 +100,7 @@ The session, pub-sub, SQL and refresh servers each open a WebSocket listener for
 
 A browser client starts at the session server's WebSocket port. Open the ports your browser clients need.
 
-A listener accepts a browser connection from the origins you list in `webSocketServer.allowedOrigins`, which takes its value from the `METAFLUENT_WEB_ORIGINS` environment variable. Give it a comma-separated list of origins in the form `scheme://host[:port]`, the address of the page that opens the connection:
-
-```bash
-METAFLUENT_WEB_ORIGINS=https://app.example.com,https://portal.example.com
-```
-
-Set it on each node that runs one of these servers. The value is empty by default, and a browser connection from an origin that is not listed is refused with HTTP 403, as is a WebSocket connection that sends no origin. Applications that connect to the servers' TCP listeners, such as JMS and JDBC applications, are not affected.
+A listener accepts a browser connection only from an origin listed in `webSocketServer.allowedOrigins`, which takes its value from the `METAFLUENT_WEB_ORIGINS` environment variable, for plain `ws://` and secure `wss://` connections alike. The format and the policy are in [Security: Basics](Security-Basics.md#browser-clients); the nodes that carry the setting are in [Deployment: Advanced](Deployment-Advanced.md#browser-clients).
 
 To turn a server's WebSocket listener off, set `webSocketListener.enabled=false` on that server's component, for example `com.metafluent.blueprint.rtc.session.server.tcpip.webSocketListener.enabled=false`. `webSocketListener.defaultPort` and `webSocketListener.portRange` change the port.
 

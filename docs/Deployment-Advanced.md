@@ -99,11 +99,30 @@ The same service catalog runs in all of them (see the topology diagrams in [Arch
 
 ---
 
+## Browser clients
+
+Browser applications connect over WebSocket to the session, SQL, pub-sub and refresh servers, and each of those servers checks the browser's origin against `METAFLUENT_WEB_ORIGINS` before it accepts the connection. What the list contains and how it is matched is in [Security: Basics](Security-Basics.md#browser-clients); this section covers where to set it.
+
+**Set the same value on every node that runs one of these servers.** A server with an empty list refuses every browser connection, so a node left out refuses its browser connections while the others accept theirs. The variable is read from the launch environment of each node, or you can set it in that component's `deployment-config/`, the same way as the other `$(...)` variables on this page.
+
+| Deployment | Nodes that carry the setting |
+|---|---|
+| Consolidated | The one image: it runs all four servers. |
+| Core services and projectors (scalable and static) | The core services node (session, SQL, pub-sub) and every projector, because each projector runs a refresh server. |
+| Fine-grained | Each of the session, SQL and pub-sub nodes, and every projector. |
+
+When you add a projector to add capacity or make the system more resilient, give it the same `METAFLUENT_WEB_ORIGINS` value as the others.
+
+The ports to open for browser clients are in [Configuration: TLS](Configuration-TLS.md#websocket-listeners).
+
+---
+
 ## Quick decision guide
 
 - **Clients local or same-host?** Wildcard bind; the bound IP is fine.
 - **Clients are sibling containers on one bridge?** Wildcard bind; the bridge IP; connect by service name.
 - **Multiple client populations, off-host, cloud, or Kubernetes-external?** Segment with `*_NETWORKS`, author a descriptor, and set `AdvertiseHost` on any network whose bound IP is not client-routable.
+- **Browser applications?** Set `METAFLUENT_WEB_ORIGINS` to the origins your web applications are served from, on every node that runs a session, SQL, pub-sub or refresh server.
 - **Only the gateway is public?** Expose `9090` through ingress; keep the data servers internal.
 
 ---
@@ -113,5 +132,5 @@ The same service catalog runs in all of them (see the topology diagrams in [Arch
 - [Deployment: Basics](Deployment-Basics.md) - deployment projects, base images, and running a composition.
 - [Architecture: Advanced](Architecture-Advanced.md) - the topology diagrams these correspond to.
 - [Configuration: Advanced](Configuration-Advanced.md) - the `$(...)` environment substitution behind the network variables.
-- [Security: Basics](Security-Basics.md) - keeping the gateway on a management network.
+- [Security: Basics](Security-Basics.md) - keeping the gateway on a management network, and the browser-origin policy.
 - [Operations: Monitoring & Diagnostics](Operations-Monitoring.md) - confirming reachability on a running system.

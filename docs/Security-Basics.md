@@ -1,6 +1,6 @@
 # Security: Basics
 
-StreamLens's security is best understood as a set of distinct **surfaces**, each secured on its own terms. This page covers the **operational** surfaces - administrative / REST access, cluster-internal traffic, transport, and deployment secrets. How applications prove who they are and what content they may see - client authentication and entitlements - is covered separately in **[Access Control](Access-Control.md)**. The mechanisms behind these surfaces - how personal tokens work, the machine-to-machine channel, and single sign-on - are in **[Security: Advanced](Security-Advanced.md)**.
+StreamLens's security is best understood as a set of distinct **surfaces**, each secured on its own terms. This page covers the **operational** surfaces - administrative / REST access, cluster-internal traffic, transport, browser clients, and deployment secrets. How applications prove who they are and what content they may see - client authentication and entitlements - is covered separately in **[Access Control](Access-Control.md)**. The mechanisms behind these surfaces - how personal tokens work, the machine-to-machine channel, and single sign-on - are in **[Security: Advanced](Security-Advanced.md)**.
 
 **Audience:** Architect, Operator.
 
@@ -63,6 +63,33 @@ StreamLens can encrypt and authenticate every connection it serves or makes: cli
 
 ---
 
+## Browser clients
+
+Browser applications connect to StreamLens over WebSocket, and a browser opens that connection with the user's own network position. StreamLens therefore lets you decide which web applications may open a session: a server accepts a browser connection only from an **origin** you have listed. Any other page the user visits cannot open a session to the cluster.
+
+**An origin is a web server, not an application.** It is the scheme, host and port the page is served from, so one entry covers every application that organization serves from that address. The decision for a deployment is where you serve your market-data web applications from. A production list is normally one or two entries that rarely change; during development it is one entry per development server.
+
+**The list.** The setting is `webSocketServer.allowedOrigins`, which takes its value from the `METAFLUENT_WEB_ORIGINS` environment variable. Give it a comma-separated list of origins in the form `scheme://host[:port]`:
+
+```bash
+METAFLUENT_WEB_ORIGINS=https://app.example.com,https://portal.example.com
+```
+
+- An entry is the origin alone: no path and no trailing slash. A browser leaves the port out of the origin when it is the scheme's default (443 for `https`, 80 for `http`), so leave it out of the entry too.
+- A page matches an entry when the two are identical, ignoring upper and lower case. Wildcards are not supported; list each origin.
+- Spaces around entries and empty entries are ignored.
+- The same check applies to plain `ws://` and to secure `wss://` connections.
+
+**Empty means closed.** The list is empty until you set it, and a server with an empty list refuses every browser connection. A connection that sends no origin is refused as well.
+
+**What a rejected browser sees.** The server answers the WebSocket upgrade with HTTP 403 and closes the connection. To the page's script this looks like an ordinary connection failure, with no more specific error. The server's log carries the reason: a line at INFO level beginning `WebSocket: rejected upgrade request`, which names the origin it received and the list it checked against. At start-up a server with an empty list logs that every browser connection will be rejected.
+
+**What it does not cover.** The check applies to the servers' WebSocket listeners. Applications that connect to the servers' TCP listeners, such as JMS and JDBC applications, are not affected. The API gateway has its own allowed-origins list for the dashboard's cross-origin calls to the REST API; it is a separate setting.
+
+Which nodes need the setting in each deployment is in [Deployment: Advanced](Deployment-Advanced.md#browser-clients). The developer's view is in [JavaScript Application Development](Develop-JS.md#running-the-browser-example).
+
+---
+
 ## Deployment secrets
 
 Some deployment settings are genuine secrets - for example the **database username and password** a content adapter uses to connect to its source, such as the RDBMS adapter's JDBC credentials. Secrets like these are supplied through the deployment's configuration and environment variables, and must be kept **out of source control**. The **cluster machine secret** (see [Cluster-internal access](#cluster-internal-access)) is another such secret. See [Configuration: Basics](Configuration-Basics.md) and [Deployment: Basics](Deployment-Basics.md).
@@ -72,6 +99,7 @@ Some deployment settings are genuine secrets - for example the **database userna
 ## Related pages
 
 - [Security: Advanced](Security-Advanced.md) - the mechanisms behind these surfaces: the token model, the machine door, and single sign-on.
+- [Deployment: Advanced](Deployment-Advanced.md#browser-clients) - which nodes carry the browser-origin setting.
 - [Architecture: TLS](Architecture-TLS.md) - encrypting and authenticating connections with TLS.
 - [Access Control](Access-Control.md) - client authentication and the entitlements (authorization) framework.
 - [API Token Administration](API-Token-Administration.md) - issuing and managing REST tokens.

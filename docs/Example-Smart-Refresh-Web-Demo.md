@@ -83,7 +83,7 @@ try {
 A connection failure here is usually either the session server being unreachable, or the
 browser's origin not being allowed by the server's `METAFLUENT_WEB_ORIGINS` setting - a WebSocket
 handshake a server rejects on origin looks like an ordinary connection failure from the client
-side, with no more specific error to distinguish it.
+side. [Security: Basics - Browser clients](Security-Basics.md#browser-clients) explains the setting.
 
 ---
 

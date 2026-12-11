@@ -94,7 +94,7 @@ Open the printed URL with a query in it:
 http://localhost:4173/?sql=SELECT RIC, DSPLY_NAME, BID, ASK, TRDPRC_1 FROM Quotes.RDF WHERE RIC IN ('SAB.L','BG.L')
 ```
 
-Your session server needs to allow the browser's origin (`http://localhost:4173` by default) - see your deployment's `METAFLUENT_WEB_ORIGINS` setting. For a section-by-section walkthrough of `examples/web/src/main.ts` - connecting over WebSocket, rendering the live table, and the refresh-rate control - see [Worked Example: Smart Refresh Web Demo](Example-Smart-Refresh-Web-Demo.md).
+The servers your page connects to need to allow the browser's origin (`http://localhost:4173` by default) - the deployment lists it in `METAFLUENT_WEB_ORIGINS`. If the connection fails, see [Security: Basics - Browser clients](Security-Basics.md#browser-clients) for what the setting means and what a refused connection looks like, and [Deployment: Advanced - Browser clients](Deployment-Advanced.md#browser-clients) for the nodes that carry it. For a section-by-section walkthrough of `examples/web/src/main.ts` - connecting over WebSocket, rendering the live table, and the refresh-rate control - see [Worked Example: Smart Refresh Web Demo](Example-Smart-Refresh-Web-Demo.md).
 
 ---
 
