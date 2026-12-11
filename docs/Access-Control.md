@@ -26,7 +26,7 @@ Authentication establishes the connection **identity**, and that identity is wha
 
 ## Entitlements (authorization)
 
-Where authentication settles *who* is connected, **entitlements** decide *what content* an identity may access. StreamLens treats entitlement as a pluggable **access-control service**. In market data deployments the reference integration is **DACS**; another access-control system can be integrated behind the same abstraction.
+Where authentication settles *who* is connected, **entitlements** decide *what content* an identity may access. StreamLens treats entitlement as a pluggable **access-control service**. In market data deployments the reference integration is **DACS**; another access-control system can be integrated behind the same abstraction. For testing and demonstrations, MetaFluent also provides [file-based entitlements](Cookbook-Configure-File-Entitlements.md): grants kept in permissions files, one per adapter or group of adapters.
 
 Architecturally, each **content adapter** is configured to reach an entitlements service through a common **entitlements service abstraction**. Adapters are bound independently - **not every adapter has to use the same implementation** - so one deployment can govern one source through DACS and another through a different system.
 
@@ -54,4 +54,5 @@ If a client is not entitled to one of the inputs, it is not entitled to the deri
 
 - [Configuration: Basics](Configuration-Basics.md) - setting the client-authentication switch.
 - [Entitlements Context](Entitlements-Context.md) - querying the entitlements system from an application.
+- [File-Based Entitlements](Cookbook-Configure-File-Entitlements.md) - entitlements from permissions files, for testing and demonstrations.
 - [Security: Basics](Security-Basics.md) - the operational security surfaces: REST/admin access, cluster-internal traffic, transport, and deployment secrets.

@@ -76,6 +76,7 @@ The number of entries matches the number of MDS projectors you are running - the
 
 ## Where to go next
 
+- [File-Based Entitlements](Cookbook-Configure-File-Entitlements.md) - entitlements from permissions files, for testing and demonstrations.
 - [Enable Tokens](Cookbook-Enable-Tokens.md) - lock down the REST / management plane alongside DACS-authenticated client access.
 - [Enable SSO](Cookbook-Enable-SSO.md) - add company login on top of tokens.
 - [Security: Basics](Security-Basics.md) - how client and management access control fit together.

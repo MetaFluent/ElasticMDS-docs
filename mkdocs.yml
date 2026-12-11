@@ -85,6 +85,7 @@ nav:
       - "Business Calendars": Configuration-Calendar.md
   - "Configuration Cookbook":
       - "Configure DACS": Cookbook-Configure-DACS.md
+      - "File-Based Entitlements": Cookbook-Configure-File-Entitlements.md
       - "Slow Consumer Protection": Cookbook-Configure-Slow-Consumer-Protection.md
       - "Enable Tokens": Cookbook-Enable-Tokens.md
       - "Enable SSO": Cookbook-Enable-SSO.md
