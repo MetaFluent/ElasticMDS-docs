@@ -51,6 +51,12 @@ When an input is a DOUBLE or a FLOAT, the calculation is in floating point.
 - When every input that is not NULL is NaN, the result is NaN.
 - An infinity is an ordinary extreme: positive infinity is above every number and negative infinity below.
 
+`AVG` and `WMA`:
+
+- `AVG` is NULL when any of its inputs is NULL. The NULL input is not left out of the average.
+- `WMA` is NULL while a NULL value or a NULL weight is in its window, and gives a number again once the window has moved past it.
+- When NULL and NaN inputs come together, the result is NULL.
+
 ---
 
 ## Example
