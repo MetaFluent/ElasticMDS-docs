@@ -74,6 +74,9 @@ When an item carries an entitlement code, the `CODE` grants decide for it; an it
    | Database (RDBMS) | `com.metafluent.blueprint.rtc.content.adapter.rdbms.rdbmsAdapter.contentAuthorizationProviderName` |
    | Business calendars | `com.metafluent.blueprint.rtc.content.adapter.calendar.calendarAdapter.contentAuthorizationProviderName` |
    | Page feeds (files) | `com.metafluent.blueprint.rtc.content.adapter.files.filesAdapter.contentAuthorizationProviderName` |
+   | Database metadata | `com.metafluent.blueprint.rtc.content.adapter.dbm.dbmAdapter.contentAuthorizationProviderName` |
+
+   The compute tier's pub-sub adapter ships as `PROXY-AUTHZ`: it checks each user's subscriptions with the projectors it reads from, so the provider each of their adapters names decides in the compute tier as well. Its setting is `com.metafluent.blueprint.rtc.content.adapter.mfpubsub.pubsubContent.contentAuthorizationProviderName`.
 
    For the ETA adapter of a market-data projector:
 
