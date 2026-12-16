@@ -193,6 +193,8 @@ An expression defines the contents of a conflated update. Any valid SQL function
 | `250ms` | `MFUtil.UPDATED(MFUtil.TIMER(250, 'MILLISECONDS'))` | At most one update per 250 ms. |
 | `250msORtrade` | `MFUtil.UPDATED(MFUtil.TIMER(250, 'MILLISECONDS'), TRDPRC_1)` | At most one update per 250 ms; always emit on a `TRDPRC_1` change. |
 
+An expression can name columns, as `250msORtrade` names `TRDPRC_1`. A rule applies only to tables and views that have every column its expression names. A subscription to a table or view without one of them is served without conflation, and the pub-sub server writes one `Conflation rule not applied to` line in its log for each such rule and table. To conflate those subscriptions as well, give the table its own rule with an expression that uses the columns it has, or none, such as `250ms`.
+
 #### policies
 
 Each application is continuously assessed for its capacity to process images and updates, and these assessments determine if and when conflation engages for that application. A policy holds the thresholds applied to that assessment for a matching session: conflation engages when the traffic offered to the application rises to the high-water fraction of its capacity, and disengages when the traffic falls to the low-water fraction. Three are shipped:
