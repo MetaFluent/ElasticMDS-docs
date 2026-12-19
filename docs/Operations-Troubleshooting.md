@@ -94,6 +94,7 @@ Redundant services appear as a same-named pair - one `ACTIVE`, one `STANDBY` - t
 | A component you expect is absent from the state list or the catalog | Its container did not start, or cannot reach the gateway | Confirm the container is running ([Deployment: Basics](Deployment-Basics.md)); check gateway reachability (see the FAQ) |
 | No instance shows `role` `ACTIVE` for a service that should have one | The active/standby members cannot see each other, so none has claimed the active role | Confirm the members are up and can reach one another over the control network; see active/standby in [Architecture: Advanced](Architecture-Advanced.md) |
 | A standby did not promote after its active failed | The standby was not ready (`RESOURCE_COMPLETE`), or could not confirm the active was gone | Read the standby's state and history for the reason |
+| A statement's content resumes slowly after a projector is lost | The statement had no live hot standby, so a new worker rebuilt its state from what is published. A table served by one projector has none, and a policy set to `COLD` keeps none | Read `statementsWithoutStandby` on the table and `standbyCount` on its workers in the orchestration REST resource; add a projector for the table, or set `Standby` to `HOT` ([Work placement policies](Configuration-Advanced.md#work-placement-policies)) |
 
 ---
 
