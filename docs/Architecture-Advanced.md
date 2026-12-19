@@ -42,6 +42,32 @@ curl -s "http://mf-api-gateway:9090/api/application-state/v1/*/name,role,state"
 
 ---
 
+## Statement assignment and resilience
+
+A client statement can read several tables. For each table it reads, orchestration places that part of the statement on one adapter instance of the table, called its **worker**. A **work placement policy** chooses the worker. The policy that applies is chosen per requester - application, user and client address prefix - through work placement policy assignments, and the default policy applies when none matches. Configuring policies is covered in [Configuration: Advanced](Configuration-Advanced.md#work-placement-policies).
+
+The shipped default policy places a chain's statement on an instance already serving that chain, unless that instance holds too many more statements than the others. Otherwise the statement goes to the worker holding the fewest statements, and ties go to the smallest adapter ID.
+
+A statement keeps its worker until that worker is gone. Placements are not moved to balance load; a new projector takes new statements.
+
+### The hot standby
+
+With the default policy, each placement also has one **hot standby**: another instance of the same table, on a different projector from the worker, chosen by the same policy with standbys counted as load. The standby keeps a copy of the statement's state up to date and serves nothing.
+
+A node holds a statement's state only if it serves part of the statement or is its hot standby. The orchestration and SQL services follow every statement. Projectors that do neither hold nothing of it, so memory and replication do not grow with every statement on every projector.
+
+### Takeover
+
+- **The worker's projector is lost, or scaled down.** The hot standby takes over the work at once from its copy, without the policy choosing again. A new standby is then named on another projector.
+- **The standby's projector is lost, drained or scaled down, or the standby stops being eligible.** A new standby is named, and the worker carries on.
+- **The worker and its standby are lost together, or there was no standby.** The policy chooses a new worker, which rebuilds the statement's state from what is published. Clients keep their statement; the takeover takes longer.
+
+When a projector joins, statements that had no standby get one on it. Existing standbys are not moved, so after a scale-up, takeovers land where the standbys are, whatever the load at that moment.
+
+A table served by only one projector has no standby, because there is nowhere else to put one. Each table reports `statementsWithoutStandby` in its orchestration REST resource - the statements whose policy keeps a standby and that have none - and each worker reports `standbyCount` beside its statement count. A policy can also choose `COLD` to keep no standby and save memory and replication where a slower takeover is acceptable.
+
+---
+
 ## Auto-scaling
 
 StreamLens scales its compute tier by adding and removing whole **projectors** - the containers that host content adapters and serve query targets. Rather than resizing a running process, the platform grows capacity by launching more projectors and shrinks it by retiring ones no longer needed; a **container manager** handles starting and stopping them on the underlying infrastructure.
@@ -171,5 +197,6 @@ How you actually draw these boundaries - segmented networks and per-network reac
 
 - [Architecture: Basics](Architecture-Basics.md) - the core model this builds on.
 - [Operations: Monitoring & Diagnostics](Operations-Monitoring.md) - seeing role and state on a running system.
+- [Configuration: Advanced](Configuration-Advanced.md#work-placement-policies) - work placement policies and the hot standby setting.
 - [Deployment: Advanced](Deployment-Advanced.md) - running the redundant instances that make active/standby possible.
 - [Glossary](Glossary.md) - definitions of the terms used here.

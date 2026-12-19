@@ -91,7 +91,7 @@ stateDiagram-v2
   NON_FUNCTIONAL --> [*]
 ```
 
-You read these states on a running system over the gateway - see [Operations: Monitoring & Diagnostics](Operations-Monitoring.md). How redundant instances layer an active/standby **role** on top of this state is covered in [Architecture: Advanced](Architecture-Advanced.md).
+You read these states on a running system over the gateway - see [Operations: Monitoring & Diagnostics](Operations-Monitoring.md). How redundant instances layer an active/standby **role** on top of this state is covered in [Architecture: Advanced](Architecture-Advanced.md). That page also covers how a client statement is placed on an adapter instance and kept resilient by a [hot standby](Architecture-Advanced.md#statement-assignment-and-resilience).
 
 ---
 

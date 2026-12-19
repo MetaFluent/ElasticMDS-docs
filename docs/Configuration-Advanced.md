@@ -201,6 +201,71 @@ The heap is about 5.2 GB, direct memory is capped at 1 GB, and the rest of the 8
 
 ---
 
+## Work placement policies
+
+A work placement policy decides which adapter instance of a table does the work of a client statement, and whether that placement keeps a hot standby. How placement and takeover work is described in [Architecture: Advanced](Architecture-Advanced.md#statement-assignment-and-resilience).
+
+### Policy files
+
+Policies are JSON files in `deployment-config/resources/orchestration/policies/work/`, one policy per file.
+
+| Property | Default | What it sets |
+|----------|---------|--------------|
+| `policyManager.workPlacementPoliciesURL` | `file://$(METAFLUENT_CONFIG_RESOURCES)/orchestration/policies/work` | Where policies are read from: a directory of one policy per file, or a single file. |
+| `policyManager.defaultWorkPlacementPolicyName` | `default-work-placement-policy` | The policy that applies when no assignment matches. |
+| `policyManager.workPlacementPolicyAssignmentsURL` | `file://$(METAFLUENT_CONFIG_RESOURCES)/orchestration/policies/work-policy-assignments.json` | The assignments file. |
+
+Policies can also be created or replaced through the orchestration service's REST API by posting the same JSON. A policy that is refused returns an error to the caller, and nothing is stored.
+
+### Assignments
+
+The assignments file is a JSON array that chooses a policy per requester:
+
+```json
+[ { "ApplicationId": "an-application", "UserId": "a-user", "PositionPrefix": "10.1.", "Priority": 10, "PolicyName": "a-policy-name" } ]
+```
+
+Any of `ApplicationId`, `UserId` and `PositionPrefix` (a client IP address prefix) can be omitted to match all. When several assignments match, the lowest `Priority` value wins. A requester that matches none uses the default policy.
+
+### The Standby setting
+
+Every work placement policy states `"Standby"` as `"HOT"` or `"COLD"`:
+
+| Value | Behaviour |
+|-------|-----------|
+| `HOT` | Each placement keeps a hot standby on another projector, which takes the work over if the worker is lost. The shipped default is `HOT`. |
+| `COLD` | No standby. A takeover rebuilds the statement's state from what is published. Use it to save memory and replication where a slower takeover is acceptable. |
+
+A policy file without `Standby`, or with another value, is not applied. The policy already in force under that name stays, and operator alert `MF-ORC-032` is raised naming the policy and the file ([Log Message Reference](Log-Message-Reference.md)). Add the setting to the file; it is reloaded when it changes.
+
+### Objectives
+
+A policy lists the objectives that choose the worker. The higher `Priority` is applied first.
+
+| Objective | What it does |
+|-----------|--------------|
+| `SameChainObjective` | Prefers an instance already serving the chain. `Slack` is how many more statements such an instance may hold before others are preferred. |
+| `FewestStatementsObjective` | Prefers the worker holding the fewest statements. |
+
+### The default policy
+
+```json
+{
+	"WorkPlacementPolicyType": "DefaultWorkPlacementPolicy",
+	"Policy": {
+		"Name": "default-work-placement-policy",
+		"Description": "Work placement: a chain's statement on an instance already serving the chain unless it holds too many more, otherwise the worker holding the fewest statements, ties to the smallest adapter ID. Each placement keeps a hot standby on another projector, chosen the same way, which takes the work over if the worker is lost. Placements, standbys included, are not moved to balance load.",
+		"Standby": "HOT",
+		"WorkPlacementObjectives": [
+			{ "WorkPlacementObjectiveType": "SameChainObjective", "Priority": 60, "Slack": 10 },
+			{ "WorkPlacementObjectiveType": "FewestStatementsObjective", "Priority": 50 }
+		]
+	}
+}
+```
+
+---
+
 ## Inspecting the effective configuration in depth
 
 [Configuration: Basics](Configuration-Basics.md) covers the two on-disk reports and the quick "what did I change" extraction. Going deeper, the `config` API answers two questions live over the gateway.
@@ -239,6 +304,7 @@ For only the properties that differ from their defaults, use `allModifiedPropert
 
 - [Configuration: Basics](Configuration-Basics.md) - setting values and the configuration reports.
 - [Operations: Monitoring & Diagnostics](Operations-Monitoring.md) - watching a container's memory.
+- [Architecture: Advanced](Architecture-Advanced.md#statement-assignment-and-resilience) - how statements are placed and kept resilient.
 - [Deployment: Basics](Deployment-Basics.md) - where `deployment.properties` lives and how a deployment is built.
 - [Access Control](Access-Control.md) - the client-authentication switch this page's example sets.
 - [Security: Advanced](Security-Advanced.md) - the concepts behind the Tokens and single sign-on sections above.
