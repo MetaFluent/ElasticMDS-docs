@@ -64,7 +64,7 @@ curl -s "http://mf-api-gateway:9090/api/application-state/v1/*/constituents/<nam
 | `INITIALIZATION_ERROR` naming a file or resource | A file, descriptor, or mount the component expects is not present | Provide the resource the reason names; restart |
 | A port/bind error in the logs | Another process holds the configured port | Free the port or reconfigure it; restart |
 
-`INITIALIZATION_ERROR` is terminal - the component will not retry out of it. Fix the cause and restart.
+`INITIALIZATION_ERROR` means the component could not start. Fix the cause and restart, even where the log says that the component keeps trying.
 
 ---
 
