@@ -127,7 +127,7 @@ Within a Docker Compose or Kubernetes deployment that is typically the service n
 Two cases carry one agreed name:
 
 - **The fabric mesh.** Peers reach each other by IP address, so every fabric node's mesh certificate carries one shared name, such as `fabric.internal`, set as `server.tlsPeerName` (see [Configuration: TLS](Configuration-TLS.md)).
-- **The gateway.** The people door's certificate names the host clients use for the gateway (the value of `METAFLUENT_API_GATEWAY_HOST`, or `mf-api-gateway` by convention). Nodes verify that name on their internal calls too.
+- **The gateway.** The people door's certificate names the host clients use for the gateway (each host named in `METAFLUENT_API_GATEWAY_HOST`, or `mf-api-gateway` by convention). Nodes verify that name on their internal calls too.
 
 ---
 

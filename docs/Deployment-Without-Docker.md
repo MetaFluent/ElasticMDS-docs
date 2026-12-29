@@ -32,7 +32,7 @@ The layout under `app/` is the same as inside the container image, so configurat
 
 Configuration is identical to any other deployment: you edit `app/config/deployment-config/` before starting. `deployment.properties` and the per-component `settings/` files are exactly as described in [Configuration: Basics](Configuration-Basics.md) - the package ships the deployment's default configuration, and you change only what your environment requires.
 
-The gateway host and port default to `mf-api-gateway:9090`. As with every deployment, add a DNS or `/etc/hosts` entry mapping `mf-api-gateway` to the host running the gateway (see [Deployment: Basics](Deployment-Basics.md)); the launcher prints a notice at startup if you have not set `METAFLUENT_API_GATEWAY_HOST`/`METAFLUENT_API_GATEWAY_PORT`, so the default in effect is visible.
+The gateway address defaults to `mf-api-gateway:9090`. As with every deployment, add a DNS or `/etc/hosts` entry mapping `mf-api-gateway` to the host running the gateway (see [Deployment: Basics](Deployment-Basics.md)); the launcher prints a notice at startup if you have not set `METAFLUENT_API_GATEWAY_HOST`, so the default in effect is visible.
 
 ---
 

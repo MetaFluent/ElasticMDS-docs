@@ -28,7 +28,7 @@ The functional services that must behave as a single logical instance - the sess
 
 **Projectors are different.** The projectors that ingest content all run **active together** - there is no idle standby. Where exactly one instance must own a piece of shared work, that coordination is handled internally, so nothing is duplicated and nothing is left unserved.
 
-**Infrastructure components** - the API gateway and admin services - are *not* run active/standby. They rely on the deployment environment (Docker, Kubernetes, or `systemd` for a conventional install) to restart them if they fail, and the functional services tolerate their brief absence.
+**Infrastructure components** - the API gateway and admin services - rely on the deployment environment (Docker, Kubernetes, or `systemd` for a conventional install) to restart them if they fail, and the functional services tolerate their brief absence. On a conventional install, the API gateway can also run as an active/standby pair of its own; see [Deployment: Advanced](Deployment-Advanced.md#running-two-api-gateways).
 
 ### How it manifests
 

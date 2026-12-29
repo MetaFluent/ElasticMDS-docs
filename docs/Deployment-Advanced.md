@@ -75,9 +75,52 @@ Three things drive segmented networking.
 The gateway does not use the data-server transport; it has its own, simpler host model:
 
 - It **binds** all interfaces on its REST port, and advertises its **control-network** address (or, unsegmented, its own host address).
-- The **central** ("standalone") gateway binds `METAFLUENT_API_GATEWAY_PORT` (default `9090`); a port conflict there is fatal. Every other node runs a **container-local** gateway that registers its endpoints with the central one and is told where the central gateway is via `METAFLUENT_API_GATEWAY_HOST` / `_PORT`.
+- The **central** ("standalone") gateway listens on port `9090`; a port conflict there is fatal. Every other node runs a **container-local** gateway that registers its endpoints with the central one and is told where the central gateway is via `METAFLUENT_API_GATEWAY_HOST`: a comma-separated list of `host[:port]` entries (default port `9090`), one per gateway. With two gateways, each call goes to the one the list currently points at and moves to the other when that one refuses or does not answer.
 - The central gateway **proxies** each backend at the literal `host:port` that backend reported when it registered - so a backend's advertised address must be reachable from the gateway (the control network).
 - **Public exposure is an ingress concern.** The gateway never encodes its own public hostname; expose port `9090` through whatever ingress / Service / load-balancer the platform provides. Keep it on a management network, not a client-facing one (see [Security: Basics](Security-Basics.md)).
+
+## Running two API gateways
+
+On a conventional install (bare hosts, no container platform to restart a failed process), you can run the central gateway as an **active/standby pair**: two gateways on two hosts, of which only the active one opens its doors. If the active gateway or its host fails, the standby takes over with its doors open within about three seconds, and the nodes move to it on their own.
+
+**How the pair decides.** The two gateways talk to each other directly, over a **negotiation network**, and optionally a second one for network redundancy. Each asks the other for its claim to the active role ten times a second on every negotiation network. At start, both keep their doors closed until one of them has won; the other stands by with its doors closed. A standby takes over when it has heard nothing from the active for one second on all of its negotiation networks, or at once when the active gives up the role (its control network is down, or a door will not open). With two networks, losing one does not trigger a takeover: both gateways report the network as down and carry on. With one network, a fault on that network makes each gateway take the other for failed, so both take the active role until it is repaired, and the nodes can divide between them; the cluster is whole again once the network returns. Use two networks to avoid this. On every node, list the gateways in the same order.
+
+**What you set up.**
+
+- **Two hosts, one or two negotiation networks.** Name each negotiation network in the network descriptor. Each gateway needs an address on each one, and the negotiation port (`9110` by default) must be open between the two hosts on each.
+- **The control network.** Set `METAFLUENT_CONTROL_NETWORKS` on both gateways, as for any segmented deployment. A gateway whose control network is down stays out of the election until it returns.
+- **The same machine secret on both.** Copy the cluster machine secret to both gateway hosts (see [Security: Basics](Security-Basics.md)). Two gateways holding different secrets refuse to pair and each reports it; a gateway refused while it is not active withdraws, so if both start together, neither becomes active.
+- **The pair settings**, in each gateway's override file. Each gateway names the negotiation networks in the same order and gives the **other** gateway's address on each. With two networks:
+
+```properties
+# On gateway 1 (gateway 2 lists gateway 1's addresses instead)
+com.metafluent.blueprint.core.utilities.restServer.pair.negotiationNetworks=pair-a,pair-b
+com.metafluent.blueprint.core.utilities.restServer.pair.peerAddresses=10.10.1.12,10.10.2.12
+```
+
+- **Every node names both gateways**, in `METAFLUENT_API_GATEWAY_HOST`:
+
+```bash
+METAFLUENT_API_GATEWAY_HOST=gateway1.example.com,gateway2.example.com
+```
+
+**The settings.** All are optional except the two above; the defaults suit a pair on one site.
+
+| Setting (`com.metafluent.blueprint.core.utilities.` + ) | Default | Purpose |
+|---|---|---|
+| `restServer.pair.negotiationNetworks` | *(unset)* | The negotiation network, by name, or two separated by a comma for network redundancy. |
+| `restServer.pair.peerAddresses` | *(unset = a single gateway)* | The other gateway's address on each negotiation network, in the same order. |
+| `restServer.pair.listenerPort` | `9110` | The negotiation port, the same on both gateways and every negotiation network. |
+| `restServer.pair.pollIntervalMillis` | `100` | How often each gateway asks the other for its claim. `0` turns the pair off: the gateway runs on its own. |
+| `restServer.pair.peerGoneMillis` | `1000` | How long without an answer on any negotiation network before the other gateway is taken to be gone. |
+| `restServer.pair.startDelayMillis` | `1000` | How long a starting gateway waits before it competes. |
+| `restServer.pair.listeningWaitMillis` | `1000` | How long a gateway listens for an active gateway before it offers itself. |
+| `restServer.pair.candidacyMillis` | `500` | How long a gateway offers itself before it takes the active role. |
+| `restServer.pair.recordSendTimeoutMillis` | `1000` | How long the active gateway waits for the standby to confirm an API token change before refusing the change. |
+
+**API tokens.** While the standby is connected, the active gateway sends it every token it mints or revokes and completes the change only once the standby confirms it. If a connected standby does not confirm in time, the change is refused with HTTP `503` and an alert, and nothing changes. While no standby is connected, the active gateway makes the change on its own; a takeover before the two gateways reach each other again runs without that change. Whenever the two gateways' token records differ, they exchange records and both end with the same set. Use of existing tokens is unaffected throughout.
+
+**Watching the pair.** The active gateway reports its role and the pair's state over the gateway, including the standby's state, since the standby's doors are closed. A takeover, a negotiation network that is down, a door that will not open, and differing machine secrets each raise an alert; see the `MF-GWY` rows of the [Log Message Reference](Log-Message-Reference.md).
 
 ---
 

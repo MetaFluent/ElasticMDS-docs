@@ -44,7 +44,7 @@ The primary path: extracted images, run natively. Full mechanics are in [Deploym
 3. For MAMA feeds, put your OpenMAMA libraries and bridge specification in place in the `mf-projector-mds` package - see [MAMA feeds](Deployment-Without-Docker.md#mama-feeds). For ETA feeds only, set `METAFLUENT_MAMA_DISABLED=true` for the projector.
 4. Set `JAVA_HOME` and start each with `./run`. It starts the application in the background; use `./run --foreground` under a service manager.
 
-Each service looks for the gateway at `mf-api-gateway:9090` by default. Point it at your gateway host whatever way suits your environment: set `METAFLUENT_API_GATEWAY_HOST` (and `METAFLUENT_API_GATEWAY_PORT`) in the launch environment, set the same values in `deployment-config/`, or map the name in your own name resolution. The launcher prints the value in effect at startup.
+Each service looks for the gateway at `mf-api-gateway:9090` by default. Point it at your gateway host whatever way suits your environment: set `METAFLUENT_API_GATEWAY_HOST` (`host`, or `host:port` for a port other than `9090`) in the launch environment, set the same values in `deployment-config/`, or map the name in your own name resolution. The launcher prints the value in effect at startup.
 
 **Point the projector at its ETA server.** The ETA/MDS projector reads its feed from an ETA server given by `manager.etaServerHost` (port `etaServerPort`, default `14002`). It defaults to `localhost`, so if the feed runs on the same host as the projector there is nothing to set. For a feed on another host, set `METAFLUENT_ETA_SERVER_HOST` (or the property in `deployment-config/`) to its address.
 

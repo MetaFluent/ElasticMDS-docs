@@ -33,7 +33,7 @@ See the [Image Catalog](Image-Catalog.md) for what each image contains.
 1. From each release above, download the installation-package zip and unpack it.
 2. Set `JAVA_HOME` and start each with `./run`, one per terminal (or backgrounded).
 
-Each service looks for the gateway at `mf-api-gateway:9090` by default. Point it at your gateway host whatever way suits you - set `METAFLUENT_API_GATEWAY_HOST` in the launch environment, or map the name in your own name resolution. On a single machine, both are just as easy.
+Each service looks for the gateway at `mf-api-gateway:9090` by default. Point it at your gateway host whatever way suits you - set `METAFLUENT_API_GATEWAY_HOST` (`host` or `host:port`) in the launch environment, or map the name in your own name resolution. On a single machine, both are just as easy.
 
 **Point `mf-mds-consolidated` at its ETA server.** The ETA/MDS adapter's `manager.etaServerHost` defaults to `localhost` on port `14002` - since the simulator runs on the same machine in this demo, there is nothing to set.
 

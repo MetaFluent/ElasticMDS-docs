@@ -46,7 +46,7 @@ The primary path: extracted images, run natively. Full mechanics are in [Deploym
 2. Edit each `deployment-config/` for your environment (see [Configuration: Basics](Configuration-Basics.md)). The packages ship working defaults; you change only what your environment needs.
 3. Set `JAVA_HOME` and start each with `./run`.
 
-Each service looks for the gateway at `mf-api-gateway:9090` by default. Point it at your gateway host whatever way suits your environment: set `METAFLUENT_API_GATEWAY_HOST` (and `METAFLUENT_API_GATEWAY_PORT`) in the launch environment, set the same values in `deployment-config/`, or map the name in your own name resolution. The launcher prints the value in effect at startup.
+Each service looks for the gateway at `mf-api-gateway:9090` by default. Point it at your gateway host whatever way suits your environment: set `METAFLUENT_API_GATEWAY_HOST` (`host`, or `host:port` for a port other than `9090`) in the launch environment, set the same values in `deployment-config/`, or map the name in your own name resolution. The launcher prints the value in effect at startup.
 
 **Point the projector at its ETA server.** The ETA/MDS projector reads its feed from an ETA server given by `manager.etaServerHost` (port `etaServerPort`, default `14002`). It defaults to `localhost`, so if the feed runs on the same host as the projector there is nothing to set. For a feed on another host, set `METAFLUENT_ETA_SERVER_HOST` (or the property in `deployment-config/`) to its address.
 
