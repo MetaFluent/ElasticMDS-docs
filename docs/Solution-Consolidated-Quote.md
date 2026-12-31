@@ -49,7 +49,7 @@ A view makes a result shared content that every consumer reads by name. A view c
 ## Using it
 
 - **JDBC:** run the statement with `executeQuery` and read the live `ResultSet`, as in [JDBC Application Development](Develop-JDBC.md).
-- **JavaScript / TypeScript:** pass the statement to `.query()` and iterate the result, as in [JS Application Development](Develop-JS.md).
+- **JavaScript / TypeScript:** send the statement with `getStatement()` and refresh its result, as in [JS Application Development](Develop-JS.md).
 - **JMS:** a JMS application subscribes to tables and views by name ([JMS Application Development](Develop-JMS.md)); the consolidated quote reaches it as a view where the feeds allow one.
 
 ---
