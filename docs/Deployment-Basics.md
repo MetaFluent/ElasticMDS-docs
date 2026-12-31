@@ -161,7 +161,7 @@ Any standard OCI container registry works. Common choices:
 - **A cloud provider registry** - AWS Elastic Container Registry (ECR), Azure Container Registry (ACR), or Google Artifact Registry - if you already run in that cloud.
 - **A self-hosted registry** - such as Harbor or the CNCF `distribution` registry - for a fully on-premises, air-gapped setup.
 
-The pattern is the same in every case: authenticate Docker to your registry, then `docker tag` and `docker push` the image - one you built, or a mirror of a stock base - into it, under the same image names. `scripts/start` takes its image from `DOCKER_IMAGE`, which you set in an optional `scripts/start-extras` file - to your organization's registry (`ghcr.io/metafluent-dist-nn`) or to a registry of your own. `scripts/start` reads that file just before it runs the image, and the `version` variable holds the selected release or milestone tag:
+The pattern is the same in every case: authenticate Docker to your registry, then `docker tag` and `docker push` the image - one you built, or a mirror of a stock base - into it, under the same image names. `scripts/start` takes its image from `DOCKER_IMAGE`, which you set in an optional `scripts/start-extras` file - to your organization's registry (`ghcr.io/metafluent-dist-nn`) or to a registry of your own. `scripts/start` reads that file just before it runs the image, and the `version` variable holds the exact version of the image your deployment project was made with, or the one you select with an option such as `--version`. If you mirror the base images, mirror that version; `scripts/start --help` shows it, and `scripts/bake` uses the same one:
 
 ```
 # scripts/start-extras
