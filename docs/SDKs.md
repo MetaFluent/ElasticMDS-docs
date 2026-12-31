@@ -12,7 +12,7 @@ StreamLens content is the same whichever client library reads it. The SDKs diffe
 |-----|---------------------------|------------|
 | JMS | Subscribes to topics with the standard JMS API (`javax.jms` or `jakarta.jms`); content is streamed to the application as messages. | [JMS Application Development](Develop-JMS.md) |
 | JDBC | Runs a `SELECT` through the MetaFluent JDBC driver and reads rows from a `ResultSet` that stays live. | [JDBC Application Development](Develop-JDBC.md) |
-| JavaScript | Runs the same SQL from JavaScript or TypeScript and consumes live updates with `for await`. | [JavaScript Application Development](Develop-JS.md) |
+| JavaScript | Runs the same SQL from JavaScript or TypeScript, in Node.js or a browser, with a live result the application refreshes when it chooses. | [JavaScript Application Development](Develop-JS.md) |
 
 Every SDK can call the functions of the [Function Libraries](Function-Libraries.md), and every SDK connects to a deployment that serves TLS in the way [Developing with TLS](Develop-TLS.md) describes.
 
